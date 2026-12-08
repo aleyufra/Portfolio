@@ -1,0 +1,155 @@
+---
+/** Botón flotante de WhatsApp con mensaje precargado. */
+const phone = "5493884967506"; // +54 9 388 4967506
+const message = "¡Hola Almar! Quiero consultar por un proyecto.";
+const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+---
+
+<a href={href} class="wa-btn" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <span class="wa-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+        </svg>
+        <span class="wa-online"></span>
+    </span>
+    <span class="wa-label" aria-hidden="true"><span class="wa-prompt">&gt;</span> Contactar</span>
+</a>
+
+<style>
+    .wa-btn {
+        position: fixed;
+        right: clamp(1rem, 2.5vw, 2rem);
+        bottom: clamp(1rem, 2.5vw, 2rem);
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        gap: 0;
+        padding: 0.4rem;
+        border-radius: 99px;
+        /* Vidrio rojo: tinte translúcido + desenfoque de lo que hay detrás + brillo superior */
+        background: linear-gradient(160deg, rgb(229 56 59 / 0.32), rgb(140 20 30 / 0.22));
+        border: 1px solid rgb(255 120 122 / 0.35);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.18),
+            inset 0 -8px 16px -10px rgb(0 0 0 / 0.5),
+            0 16px 40px -14px rgb(0 0 0 / 0.9),
+            0 8px 28px -12px rgb(229 56 59 / 0.55);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        text-decoration: none;
+        animation: wa-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 1.4s both;
+        transition:
+            border-color 0.3s ease,
+            box-shadow 0.3s ease,
+            gap 0.3s ease;
+    }
+
+    .wa-btn:hover,
+    .wa-btn:focus-visible {
+        gap: 0.6rem;
+        background: linear-gradient(160deg, rgb(229 56 59 / 0.45), rgb(140 20 30 / 0.32));
+        border-color: rgb(255 120 122 / 0.55);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.22),
+            inset 0 -8px 16px -10px rgb(0 0 0 / 0.5),
+            0 16px 40px -14px rgb(0 0 0 / 0.9),
+            0 10px 34px -10px rgb(229 56 59 / 0.7);
+    }
+
+    .wa-btn:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+    }
+
+    .wa-icon {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 2.9rem;
+        height: 2.9rem;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, rgb(229 56 59 / 0.75), rgb(168 30 30 / 0.55));
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+    }
+
+    .wa-icon svg {
+        width: 1.55rem;
+        height: 1.55rem;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Anillo que late hacia afuera del botón */
+    .wa-icon::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 1px solid rgb(255 107 110 / 0.7);
+        animation: wa-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    .wa-online {
+        position: absolute;
+        top: 0.3rem;
+        right: 0.3rem;
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: #25d366;
+        border: 2px solid #3a1418;
+    }
+
+    .wa-label {
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-family: var(--font-family-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #fff;
+        transition:
+            max-width 0.35s ease,
+            padding 0.35s ease;
+    }
+
+    .wa-btn:hover .wa-label,
+    .wa-btn:focus-visible .wa-label {
+        max-width: 10rem;
+        padding-right: 0.8rem;
+    }
+
+    .wa-prompt {
+        color: rgb(255 255 255 / 0.65);
+    }
+
+    @keyframes wa-in {
+        from {
+            opacity: 0;
+            transform: translateY(16px) scale(0.9);
+        }
+    }
+
+    @keyframes wa-ping {
+        0% {
+            transform: scale(1);
+            opacity: 0.7;
+        }
+        80%,
+        100% {
+            transform: scale(1.6);
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wa-btn,
+        .wa-icon::after {
+            animation: none;
+        }
+    }
+</style>

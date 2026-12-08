@@ -1,0 +1,996 @@
+---
+import AmbientBackground from "./AmbientBackground.astro";
+
+const brand = "Almar";
+const phrases = [
+    "Diseño y Desarrollo Web",
+    "Landing Pages",
+    "Sitios Institucionales",
+    "Catálogos Online",
+    "Automatización de mensajes",
+];
+
+const features = [
+    { id: "web", label: "Llevá tu negocio a internet", depth: 36 },
+    { id: "seo", label: "Optimizado para SEO", depth: 44 },
+    { id: "products", label: "Gestioná tus productos", depth: 32 },
+    { id: "whatsapp", label: "Respuestas automáticas por WhatsApp", depth: 40 },
+];
+---
+
+<section id="hero-section" class="hero" aria-labelledby="hero-title">
+    <AmbientBackground variant="hero" />
+
+    <div class="hero-inner">
+        <div class="hero-content">
+            <p class="hero-location"><span class="hero-prompt" aria-hidden="true">//</span> Jujuy, Argentina</p>
+
+            <h1 id="hero-title" class="hero-title" aria-label={brand}>
+                <span class="word" aria-hidden="true">
+                    {brand.split("").map((char) => <span class="char">{char}</span>)}
+                </span>
+            </h1>
+
+            <p class="hero-role" aria-label={phrases.join(", ")}>
+                <span class="hero-prompt hero-prompt--role" aria-hidden="true">&gt;</span><span class="hero-typed" data-phrases={JSON.stringify(phrases)}>{phrases[0]}</span><span
+                    class="hero-caret"
+                    aria-hidden="true"></span>
+            </p>
+
+            <p class="hero-lead">Diseñamos la solución exacta que tu negocio necesita.</p>
+            <p class="hero-desc">
+                Un sistema que ordene lo que hoy llevás en papel o una web que te traiga consultas. Lo pensamos para tu
+                negocio y lo probás antes de decidir.
+            </p>
+
+            <div class="hero-ctas">
+                <a href="#servicios" class="btn btn--primary">Ver servicios</a>
+                <a href="#contacto" class="btn btn--ghost">Hablemos</a>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <!-- Notebook -->
+            <div class="px px--laptop" data-depth="14">
+                <div class="float float--laptop">
+                    <div class="device device--laptop">
+                        <div class="lp-lid">
+                            <span class="lp-cam"></span>
+                            <div class="lp-display">
+                                <div class="dk-bar">
+                                    <span class="dk-dot"></span><span class="dk-dot"></span><span class="dk-dot"
+                                    ></span>
+                                    <span class="dk-url">tunegocio.com</span>
+                                </div>
+                                <div class="dk-screen">
+                                    <div class="dk-nav">
+                                        <span class="dk-logo"></span>
+                                        <span class="dk-links"><i></i><i></i><i></i></span>
+                                    </div>
+                                    <div class="dk-hero">
+                                        <div class="dk-copy">
+                                            <strong class="dk-title">Tu negocio, abierto las 24 horas</strong>
+                                            <span class="sk sk--90"></span>
+                                            <span class="sk sk--70"></span>
+                                            <span class="dk-btn">Ver catálogo</span>
+                                        </div>
+                                        <div class="dk-art">
+                                            <span class="dk-orb"></span>
+                                            <span class="dk-card dk-card--a"></span>
+                                            <span class="dk-card dk-card--b"></span>
+                                        </div>
+                                    </div>
+                                    <div class="dk-row">
+                                        <span class="dk-tile"></span><span class="dk-tile"></span><span class="dk-tile"
+                                        ></span><span class="dk-tile"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lp-base"><span class="lp-notch"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Celular -->
+            <div class="px px--phone" data-depth="28">
+                <div class="float float--phone">
+                    <div class="device device--phone">
+                        <span class="ph-btn ph-btn--power"></span>
+                        <span class="ph-btn ph-btn--vol"></span>
+                        <div class="ph-screen">
+                            <span class="ph-island"></span>
+                            <div class="ph-status"><span>9:41</span><span>● ● ▮</span></div>
+                            <div class="ph-nav"><span class="dk-logo"></span><span class="ph-burger"></span></div>
+                            <strong class="ph-title">Tu negocio, abierto las 24 horas</strong>
+                            <span class="sk sk--90"></span>
+                            <span class="dk-btn">Ver catálogo</span>
+                            <div class="ph-grid">
+                                <span class="ph-item"></span><span class="ph-item"></span>
+                                <span class="ph-item"></span><span class="ph-item"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etiquetas de beneficios -->
+            {
+                features.map((feature) => (
+                    <div class={`px px--chip px--chip-${feature.id}`} data-depth={feature.depth}>
+                        <div class="float float--chip">
+                            <div class="chip">
+                                <span class="chip-icon">
+                                    {feature.id === "web" && (
+                                        <svg viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="9" />
+                                            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" />
+                                        </svg>
+                                    )}
+                                    {feature.id === "seo" && (
+                                        <svg viewBox="0 0 24 24">
+                                            <circle cx="10.5" cy="10.5" r="6.5" />
+                                            <path d="m15.5 15.5 5 5M8 12l2-2 1.5 1.5L14 9" />
+                                        </svg>
+                                    )}
+                                    {feature.id === "products" && (
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 3 4 7v10l8 4 8-4V7l-8-4Z" />
+                                            <path d="m4 7 8 4 8-4M12 11v10" />
+                                        </svg>
+                                    )}
+                                    {feature.id === "whatsapp" && (
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z" />
+                                            <path d="M9 10h6M9 13.5h4" />
+                                        </svg>
+                                    )}
+                                </span>
+                                <span class="chip-label">{feature.label}</span>
+                            </div>
+                        </div>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+
+    <a href="#servicios" class="hero-scroll" aria-label="Bajar a servicios">
+        <span class="hero-scroll-line"></span>
+    </a>
+</section>
+
+<style>
+    .hero {
+        --ink: var(--font-color);
+        --accent: var(--primary-color);
+        --rose: #f3d9d2;
+        --line: var(--line-color);
+
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        /* Sube por debajo del navbar flotante y ocupa todo el viewport */
+        margin-top: calc(-1 * var(--nav-offset));
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    /* ---------- Layout ---------- */
+    .hero-inner {
+        width: 100%;
+        max-width: 1400px;
+        margin-inline: auto;
+        padding: calc(var(--nav-offset) + 2.5rem) clamp(1.25rem, 4vw, 3rem) 5rem;
+        display: grid;
+        gap: 3.5rem;
+        align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+        .hero-inner {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            gap: clamp(2rem, 4vw, 4rem);
+            padding-block: calc(var(--nav-offset) + 1rem) 4rem;
+        }
+    }
+
+    /* ---------- Texto (tipografía de terminal) ---------- */
+    .hero-content {
+        font-family: var(--font-family-mono);
+    }
+
+    .hero-content :is(p, strong, a) {
+        font-family: var(--font-family-mono);
+    }
+
+    .hero-prompt {
+        color: var(--accent);
+    }
+
+    .hero-location {
+        font-size: 0.875rem;
+        letter-spacing: 0.02em;
+        color: var(--font-muted-color);
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+        /* Consolas para la marca; JetBrains Mono como respaldo fuera de Windows */
+        font-family: Consolas, var(--font-family-mono);
+        font-size: clamp(4rem, 10.5vw, 8.75rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        color: var(--ink);
+        margin-left: -0.05em; /* alineación óptica con el texto de abajo */
+        text-shadow: 0 0 40px rgb(229 56 59 / 0.18);
+    }
+
+    .word,
+    .char {
+        color: inherit;
+    }
+
+    .word {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.06em; /* evita cortar descendentes */
+    }
+
+    .char {
+        display: inline-block;
+        will-change: transform;
+    }
+
+    .hero-role {
+        display: flex;
+        align-items: center;
+        min-height: 1.25em;
+        margin-top: 0.75rem;
+        font-size: clamp(1.1rem, 2.5vw, 2.15rem);
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+    }
+
+    .hero-prompt--role {
+        margin-right: 0.5ch;
+        opacity: 0.6;
+    }
+
+    .hero-typed {
+        color: var(--accent);
+        white-space: pre;
+    }
+
+    /* Cursor de bloque estilo terminal */
+    .hero-caret {
+        display: inline-block;
+        width: 0.55em;
+        height: 1em;
+        margin-left: 0.1em;
+        background: var(--accent);
+        box-shadow: 0 0 14px rgb(229 56 59 / 0.6);
+        animation: blink 1s steps(1) infinite;
+    }
+
+    .hero-caret.is-typing {
+        animation: none;
+    }
+
+    @keyframes blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .hero-lead {
+        margin-top: 1.75rem;
+        max-width: 34rem;
+        font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+        font-weight: 600;
+        line-height: 1.45;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+    }
+
+    .hero-desc {
+        margin-top: 0.75rem;
+        max-width: 34rem;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .hero-ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 2.25rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.85rem 1.4rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            background-color 0.25s ease;
+    }
+
+    .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    .btn--primary {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 30px -10px rgb(229 56 59 / 0.7);
+    }
+
+    .btn--primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px -10px rgb(229 56 59 / 0.85);
+    }
+
+    .btn--ghost {
+        color: var(--ink);
+        border: 1px solid rgb(255 255 255 / 0.14);
+        background: rgb(255 255 255 / 0.03);
+        backdrop-filter: blur(6px);
+    }
+
+    .btn--ghost:hover {
+        background: rgb(255 255 255 / 0.08);
+    }
+
+    /* ---------- Visual: dispositivos ---------- */
+    .hero-visual {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        margin-inline: auto;
+        aspect-ratio: 1.12;
+    }
+
+    .px {
+        position: absolute;
+        will-change: transform;
+    }
+
+    .px--laptop {
+        top: 8%;
+        right: 0;
+        width: 92%;
+    }
+
+    .px--phone {
+        left: -1%;
+        bottom: 2%;
+        width: 23%;
+    }
+
+    /* Dentro de los dispositivos las "páginas" siguen siendo claras */
+    .device {
+        --ink: #2a2622;
+        --line: #e9e4d6;
+        font-size: clamp(0.45rem, 0.72vw, 0.66rem);
+    }
+
+    /* Notebook */
+    .lp-lid {
+        position: relative;
+        margin-inline: 7%;
+        padding: 1.1em 1.1em 1.3em;
+        border-radius: 1.4em 1.4em 0.5em 0.5em;
+        background: linear-gradient(180deg, #2c2c31, #17171b);
+        box-shadow:
+            inset 0 0 0 1px rgb(255 255 255 / 0.14),
+            0 0 60px -10px rgb(229 56 59 / 0.25);
+    }
+
+    .lp-cam {
+        position: absolute;
+        top: 0.4em;
+        left: 50%;
+        width: 0.45em;
+        height: 0.45em;
+        border-radius: 50%;
+        background: #4a4541;
+        transform: translateX(-50%);
+    }
+
+    .lp-display {
+        border-radius: 0.35em;
+        overflow: hidden;
+        background: #fff;
+    }
+
+    .lp-base {
+        position: relative;
+        height: 1.5em;
+        border-radius: 0.2em 0.2em 1.6em 1.6em / 0.2em 0.2em 1.1em 1.1em;
+        background: linear-gradient(180deg, #ece9e2 0%, #d6d1c7 55%, #b9b3a8 100%);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.8),
+            0 40px 70px -28px rgb(0 0 0 / 0.9);
+    }
+
+    .lp-notch {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 16%;
+        height: 0.5em;
+        border-radius: 0 0 0.6em 0.6em;
+        background: #c3bdb2;
+        transform: translateX(-50%);
+    }
+
+    /* Navegador dentro de la notebook */
+    .dk-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.45em;
+        padding: 0.75em 1em;
+        background: #f6f3ea;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .dk-dot {
+        flex: none;
+        width: 0.8em;
+        height: 0.8em;
+        border-radius: 50%;
+        background: #e2dccd;
+    }
+
+    .dk-url {
+        flex: 1;
+        width: 100%;
+        margin-left: 0.6em;
+        padding: 0.3em 1em;
+        border-radius: 99px;
+        background: #fff;
+        color: #9a9486;
+        text-align: center;
+    }
+
+    .dk-screen {
+        aspect-ratio: 16 / 10;
+        padding: 1.4em 1.8em;
+        display: flex;
+        flex-direction: column;
+        gap: 1.4em;
+        background: linear-gradient(180deg, #fff, #fff8f4);
+    }
+
+    .dk-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .dk-logo {
+        width: 4.5em;
+        height: 1.1em;
+        border-radius: 4px;
+        background: var(--accent);
+    }
+
+    .dk-links {
+        display: flex;
+        gap: 1em;
+    }
+
+    .dk-links i {
+        width: 3em;
+        height: 0.5em;
+        border-radius: 99px;
+        background: #ebe6db;
+    }
+
+    .dk-hero {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 1.6em;
+        align-items: center;
+    }
+
+    .dk-copy {
+        display: grid;
+        gap: 0.75em;
+        justify-items: start;
+    }
+
+    .dk-title {
+        font-size: 2.1em;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+    }
+
+    .sk {
+        display: block;
+        height: 0.55em;
+        border-radius: 99px;
+        background: #ece7dc;
+    }
+
+    .sk--90 {
+        width: 90%;
+    }
+    .sk--70 {
+        width: 70%;
+    }
+
+    .dk-btn {
+        padding: 0.65em 1.2em;
+        border-radius: 7px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+    }
+
+    .dk-art {
+        position: relative;
+        aspect-ratio: 1;
+        border-radius: 16px;
+        background: linear-gradient(150deg, var(--rose), #f6c6b3);
+        overflow: hidden;
+    }
+
+    .dk-orb {
+        position: absolute;
+        width: 55%;
+        aspect-ratio: 1;
+        top: 12%;
+        left: 22%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff 0%, #ffe5da 40%, #e89a85 100%);
+    }
+
+    .dk-card {
+        position: absolute;
+        border-radius: 8px;
+        background: rgb(255 255 255 / 0.85);
+        box-shadow: 0 8px 18px -10px rgb(120 30 30 / 0.4);
+    }
+
+    .dk-card--a {
+        width: 42%;
+        height: 18%;
+        left: 8%;
+        bottom: 10%;
+    }
+
+    .dk-card--b {
+        width: 30%;
+        height: 26%;
+        right: 8%;
+        bottom: 20%;
+    }
+
+    .dk-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.8em;
+    }
+
+    .dk-tile {
+        height: 3.2em;
+        border-radius: 8px;
+        border: 1px solid #f0e9dd;
+        background: #fff;
+    }
+
+    /* Celular */
+    .device--phone {
+        position: relative;
+        aspect-ratio: 9 / 19;
+        padding: 0.55em;
+        border-radius: 2.6em;
+        background: linear-gradient(145deg, #34343a, #18181c);
+        box-shadow:
+            inset 0 0 0 1px rgb(255 255 255 / 0.18),
+            0 40px 70px -25px rgb(0 0 0 / 0.9),
+            0 0 50px -12px rgb(229 56 59 / 0.3);
+    }
+
+    .ph-btn {
+        position: absolute;
+        width: 3px;
+        border-radius: 2px;
+        background: #2a2725;
+    }
+
+    .ph-btn--power {
+        right: -3px;
+        top: 26%;
+        height: 12%;
+    }
+
+    .ph-btn--vol {
+        left: -3px;
+        top: 20%;
+        height: 18%;
+    }
+
+    .ph-screen {
+        position: relative;
+        height: 100%;
+        border-radius: 2.1em;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff, #fff6f1);
+        padding: 2.6em 1em 1em;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8em;
+    }
+
+    .ph-island {
+        position: absolute;
+        top: 0.7em;
+        left: 50%;
+        width: 34%;
+        height: 1.4em;
+        border-radius: 99px;
+        background: #1c1a18;
+        transform: translateX(-50%);
+    }
+
+    .ph-status {
+        position: absolute;
+        top: 0.85em;
+        left: 1.3em;
+        right: 1.3em;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75em;
+        font-weight: 600;
+    }
+
+    .ph-status span {
+        color: var(--ink);
+    }
+
+    .ph-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .ph-burger {
+        width: 1.2em;
+        height: 0.7em;
+        border-block: 2px solid var(--ink);
+    }
+
+    .ph-title {
+        font-size: 1.45em;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+    }
+
+    .ph-screen .dk-btn {
+        align-self: start;
+    }
+
+    .ph-grid {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5em;
+    }
+
+    .ph-item {
+        aspect-ratio: 1;
+        border-radius: 8px;
+        background: linear-gradient(150deg, var(--rose), #f8ddd1);
+    }
+
+    .ph-item:nth-child(2),
+    .ph-item:nth-child(3) {
+        background: #f2eee5;
+    }
+
+    /* ---------- Etiquetas de beneficios ---------- */
+    .px--chip {
+        z-index: 2;
+    }
+
+    .px--chip-web {
+        top: -1%;
+        left: 4%;
+    }
+
+    .px--chip-seo {
+        top: 32%;
+        right: -5%;
+    }
+
+    .px--chip-products {
+        bottom: 14%;
+        right: 2%;
+    }
+
+    .px--chip-whatsapp {
+        bottom: -5%;
+        left: 18%;
+    }
+
+    .chip {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+        border-radius: 99px;
+        background: rgb(20 22 27 / 0.72);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.05),
+            0 16px 32px -18px rgb(0 0 0 / 0.9);
+        white-space: nowrap;
+    }
+
+    .chip-icon {
+        display: grid;
+        place-items: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 50%;
+        background: rgb(229 56 59 / 0.14);
+    }
+
+    .chip-icon svg {
+        width: 1.05rem;
+        height: 1.05rem;
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .chip-label {
+        font-family: var(--font-family-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+        .px--chip-seo,
+        .px--chip-products {
+            display: none;
+        }
+
+        .chip-label {
+            font-size: 0.75rem;
+        }
+    }
+
+    /* ---------- Indicador de scroll ---------- */
+    .hero-scroll {
+        position: absolute;
+        left: 50%;
+        bottom: 1.5rem;
+        transform: translateX(-50%);
+        width: 1.5rem;
+        height: 2.6rem;
+        display: none;
+        justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+        .hero-scroll {
+            display: flex;
+        }
+    }
+
+    .hero-scroll-line {
+        position: relative;
+        width: 1px;
+        height: 100%;
+        background: var(--line);
+        overflow: hidden;
+    }
+
+    .hero-scroll-line::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -40%;
+        width: 100%;
+        height: 40%;
+        background: var(--accent);
+        animation: drip 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+    }
+
+    @keyframes drip {
+        to {
+            top: 100%;
+        }
+    }
+
+    .hero-scroll:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hero-caret,
+        .hero-scroll-line::after {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    import { gsap } from "@/scripts/gsap";
+
+    const hero = document.querySelector<HTMLElement>("#hero-section");
+
+    if (hero) {
+        const q = gsap.utils.selector(hero);
+        const typed = hero.querySelector<HTMLElement>(".hero-typed")!;
+        const caret = hero.querySelector<HTMLElement>(".hero-caret")!;
+        const phrases: string[] = JSON.parse(typed.dataset.phrases ?? "[]");
+
+        /**
+         * Máquina de escribir: tipeo letra a letra, pausa de lectura, borrado más rápido
+         * y cursor que deja de titilar mientras escribe.
+         */
+        function buildTypewriter() {
+            const tl = gsap.timeline({ repeat: -1, paused: true });
+            const state = { n: 0 };
+            let current = phrases[0];
+
+            const render = () => {
+                typed.textContent = current.slice(0, Math.round(state.n));
+            };
+
+            phrases.forEach((phrase, i) => {
+                tl.call(() => {
+                    current = phrase;
+                    caret.classList.add("is-typing");
+                })
+                    .to(state, {
+                        n: phrase.length,
+                        duration: phrase.length * 0.065,
+                        ease: `steps(${phrase.length})`,
+                        onUpdate: render,
+                    })
+                    .call(() => caret.classList.remove("is-typing"))
+                    .to({}, { duration: 1.8 })
+                    .call(() => caret.classList.add("is-typing"))
+                    .to(state, {
+                        n: 0,
+                        duration: phrase.length * 0.028,
+                        ease: "power1.in",
+                        onUpdate: render,
+                    })
+                    .call(() => caret.classList.remove("is-typing"))
+                    .to({}, { duration: i === phrases.length - 1 ? 0.5 : 0.35 });
+            });
+
+            typed.textContent = "";
+            return tl;
+        }
+
+        const mm = gsap.matchMedia();
+
+        mm.add(
+            {
+                motion: "(prefers-reduced-motion: no-preference)",
+                desktop: "(min-width: 1024px) and (pointer: fine)",
+            },
+            (context) => {
+                const { motion, desktop } = context.conditions as Record<string, boolean>;
+
+                if (!motion) {
+                    let i = 0;
+                    typed.textContent = phrases[0];
+                    const id = window.setInterval(() => {
+                        i = (i + 1) % phrases.length;
+                        typed.textContent = phrases[i];
+                    }, 3000);
+                    return () => window.clearInterval(id);
+                }
+
+                const typer = buildTypewriter();
+
+                // ---- Entrada orquestada ----
+                gsap.timeline({ defaults: { ease: "power4.out" } })
+                    .from(q(".hero-location"), { y: 10, autoAlpha: 0, duration: 0.6 })
+                    .from(q(".char"), { yPercent: 115, duration: 1.1, stagger: 0.06 }, 0.1)
+                    .from(q(".hero-role"), { y: 16, autoAlpha: 0, duration: 0.6 }, 0.6)
+                    .from(
+                        q(".hero-lead, .hero-desc, .hero-ctas"),
+                        { y: 20, autoAlpha: 0, duration: 0.8, stagger: 0.1 },
+                        0.8,
+                    )
+                    .from(
+                        q(".device--laptop"),
+                        { y: 70, scale: 0.94, autoAlpha: 0, duration: 1.3, ease: "expo.out" },
+                        0.35,
+                    )
+                    .from(
+                        q(".device--phone"),
+                        { y: 110, rotation: 8, autoAlpha: 0, duration: 1.3, ease: "expo.out" },
+                        0.6,
+                    )
+                    .from(
+                        q(".chip"),
+                        { scale: 0.8, y: 16, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: "back.out(1.7)" },
+                        1.05,
+                    )
+                    .from(q(".ambient-glow"), { autoAlpha: 0, scale: 0.6, duration: 2, ease: "power2.out" }, 0)
+                    .add(() => typer.play(), 0.8);
+
+                // ---- Flotación continua, desfasada entre piezas ----
+                gsap.to(q(".float--laptop"), { y: -12, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+                gsap.fromTo(
+                    q(".float--phone"),
+                    { y: 6, rotation: -1.5 },
+                    { y: -16, rotation: 1, duration: 2.9, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.4 },
+                );
+                gsap.to(q(".float--chip"), {
+                    y: -9,
+                    duration: (i: number) => 2.3 + i * 0.45,
+                    delay: (i: number) => 1.2 + i * 0.3,
+                    ease: "sine.inOut",
+                    yoyo: true,
+                    repeat: -1,
+                });
+
+                // ---- Parallax al hacer scroll ----
+                gsap.to(q(".hero-visual"), {
+                    yPercent: -10,
+                    ease: "none",
+                    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+                });
+                gsap.to(q(".hero-content"), {
+                    y: -50,
+                    autoAlpha: 0.25,
+                    ease: "none",
+                    scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
+                });
+
+                // ---- Parallax con el mouse (solo desktop con mouse) ----
+                if (desktop) {
+                    const layers = q(".px").map((el: Element) => ({
+                        depth: Number((el as HTMLElement).dataset.depth ?? 10),
+                        x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" }),
+                        y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" }),
+                    }));
+
+                    const onMove = (e: PointerEvent) => {
+                        const nx = e.clientX / window.innerWidth - 0.5;
+                        const ny = e.clientY / window.innerHeight - 0.5;
+                        layers.forEach((l) => {
+                            l.x(-nx * l.depth);
+                            l.y(-ny * l.depth);
+                        });
+                    };
+
+                    hero.addEventListener("pointermove", onMove);
+                    return () => hero.removeEventListener("pointermove", onMove);
+                }
+            },
+        );
+    }
+</script>

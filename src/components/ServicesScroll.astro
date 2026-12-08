@@ -1,0 +1,1904 @@
+---
+import AmbientBackground from "./AmbientBackground.astro";
+
+const services = [
+    {
+        id: "landing",
+        number: "01",
+        title: "Landing Pages",
+        tagline: "Convertí visitas en clientes",
+        description:
+            "Una página enfocada en un solo objetivo: que te contacten, compren o se registren. Rápida, clara y pensada para campañas.",
+        features: ["Diseño orientado a conversión", "Carga ultra rápida", "Integración con formularios y analytics"],
+        url: "minegocio.com",
+    },
+    {
+        id: "institutional",
+        number: "02",
+        title: "Sitios Web Institucionales",
+        tagline: "La presencia que tu empresa merece",
+        description:
+            "Contá quiénes son, qué hacen y por qué elegirlos. Un sitio profesional con todas las secciones que tu marca necesita.",
+        features: ["Múltiples secciones y páginas", "Optimizado para SEO", "Adaptado a todos los dispositivos"],
+        url: "tuempresa.com.ar",
+    },
+    {
+        id: "catalog",
+        number: "03",
+        title: "Catálogo Online Autogestionable",
+        tagline: "Tus productos, siempre actualizados",
+        description:
+            "Cargá, editá y organizá tus productos vos mismo desde un panel simple. Sin depender de nadie para cambiar un precio.",
+        features: ["Panel de administración propio", "Productos con foto, precio y detalles", "Pedidos directo a WhatsApp"],
+        url: "tutienda.com/catalogo",
+    },
+    {
+        id: "whatsapp",
+        number: "04",
+        title: "Bot de WhatsApp",
+        tagline: "Atención 24/7, sin esfuerzo",
+        description:
+            "Un asistente que responde consultas, toma pedidos y deriva a una persona cuando hace falta. Tu negocio atendiendo siempre.",
+        features: ["Respuestas automáticas", "Menús y toma de pedidos", "Derivación a un humano"],
+        url: "web.whatsapp.com",
+    },
+];
+
+// Íconos de línea (viewBox 24×24) para las cards del catálogo
+const productIcons: Record<string, string> = {
+    shirt: '<path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/>',
+    sneaker:
+        '<path d="M4 6h5.4a1 1 0 0 1 .9.5l1 1.8a3 3 0 0 0 1.9 1.4l4.7 1.1a4 4 0 0 1 3.1 3.9v2.3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><path d="M14 13l1-2M8 18v-1a4 4 0 0 0-4-4H3M10 12l1.5-3"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M12 7l4.8 3.5-1.8 5.5H9l-1.8-5.5L12 7Z"/><path d="M12 7V3M15 16l2.5 3M16.8 10.5l3.7-1.5M9 16l-2.5 3M7.2 10.5 3.5 9"/>',
+    cap: '<path d="M3 15c0-4.4 3.1-8 7-8s7 3.6 7 8"/><path d="M3 15h17.2a.8.8 0 0 1 .4 1.5c-1.8.9-4 1.5-6.1 1.5H4a1 1 0 0 1-1-1v-2Z"/><path d="M10 7v8M10 6.5v.01"/>',
+    backpack:
+        '<path d="M5 18v-6a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"/><path d="M10 6V5a2 2 0 1 1 4 0v1M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4M11 10h2"/>',
+    watch: '<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 18v3h6v-3M9 6V3h6v3M12 10v2l1.5 1"/>',
+};
+
+const products = [
+    { name: "Remera básica", price: "$ 9.900", tone: "#f8ddd4", icon: "shirt" },
+    { name: "Zapatillas", price: "$ 64.500", tone: "#dde6f4", icon: "sneaker" },
+    { name: "Pelota N°5", price: "$ 18.200", tone: "#e1efdc", icon: "ball" },
+    { name: "Gorra", price: "$ 7.200", tone: "#f6ecce", icon: "cap" },
+    { name: "Mochila", price: "$ 31.000", tone: "#ebe0f5", icon: "backpack" },
+    { name: "Reloj", price: "$ 45.900", tone: "#f5dbe2", icon: "watch" },
+];
+---
+
+<section id="servicios" class="services" aria-labelledby="services-title">
+    <AmbientBackground variant="services" />
+
+    <div class="services-track">
+        <div class="panel panel-intro">
+            <div class="intro-inner">
+                <p class="eyebrow">Servicios</p>
+                <h2 id="services-title" class="intro-title">
+                    Soluciones digitales para hacer <em>crecer</em> tu negocio
+                </h2>
+                <span class="intro-arrow" aria-hidden="true"></span>
+            </div>
+
+            <div class="intro-visual" aria-hidden="true">
+                <div class="iv-orbit iv-orbit--outer"><span class="iv-node"></span></div>
+                <div class="iv-orbit iv-orbit--inner"><span class="iv-node iv-node--small"></span></div>
+
+                <div class="iv-glyph-wrap">
+                    <span class="iv-glyph">&lt;/&gt;</span>
+                </div>
+
+                <div class="iv-terminal">
+                    <div class="iv-term-bar">
+                        <span></span><span></span><span></span>
+                        <b>almar.dev — terminal</b>
+                    </div>
+                    <div class="iv-term-body">
+                        <p class="iv-line"><span class="iv-ps">$</span> ¿Qué problemas tiene tu negocio?</p>
+                        <p class="iv-line iv-line--bad">✗ pedidos anotados en papel</p>
+                        <p class="iv-line iv-line--bad">✗ stock que nunca cuadra</p>
+                        <p class="iv-line iv-line--bad">✗ mismas preguntas por WhatsApp</p>
+                        <p class="iv-line iv-line--bad">✗ nadie te encuentra en Google</p>
+                        <p class="iv-line iv-line--bad">✗ precios desactualizados</p>
+                        <p class="iv-line">
+                            <span class="iv-ps">›</span> lo resolvemos a medida<span class="iv-cursor"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <span class="iv-token iv-token--a">{"{ }"}</span>
+                <span class="iv-token iv-token--b">&lt;div&gt;</span>
+                <span class="iv-token iv-token--c">git push</span>
+            </div>
+        </div>
+
+        {
+            services.map((service) => (
+                <article class="panel service" data-service={service.id} aria-labelledby={`service-${service.id}`}>
+                    <div class="service-copy">
+                        <span class="service-number" aria-hidden="true">
+                            {service.number}
+                        </span>
+                        <p class="service-tagline">{service.tagline}</p>
+                        <h3 id={`service-${service.id}`} class="service-title">
+                            {service.title}
+                        </h3>
+                        <p class="service-description">{service.description}</p>
+                        <ul class="service-features">
+                            {service.features.map((feature) => (
+                                <li>{feature}</li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div class="window-wrap" aria-hidden="true">
+                        <div class={`window window--${service.id}`}>
+                            <div class="window-bar">
+                                <span class="dot dot--red" />
+                                <span class="dot dot--yellow" />
+                                <span class="dot dot--green" />
+                                <span class="window-url">{service.url}</span>
+                            </div>
+
+                            <div class="window-body">
+                                {service.id === "landing" && (
+                                    <div class="vsl">
+                                        <div class="vsl-nav mk-item">
+                                            <span class="vsl-logo">
+                                                mi<b>negocio</b>
+                                            </span>
+                                            <span class="vsl-badge">Cupos limitados</span>
+                                        </div>
+
+                                        <div class="vsl-head">
+                                            <span class="vsl-kicker mk-item">Clase gratuita · Solo por esta semana</span>
+                                            <strong class="vsl-headline mk-item">
+                                                Conseguí más clientes <em>sin depender del boca en boca</em>
+                                            </strong>
+                                        </div>
+
+                                        <div class="vsl-video mk-item">
+                                            <span class="vsl-sound">Activá el sonido</span>
+                                            <span class="vsl-person">
+                                                <span class="vsl-person-head" />
+                                                <span class="vsl-person-body" />
+                                            </span>
+                                            <span class="vsl-play">
+                                                <span class="vsl-play-icon" />
+                                            </span>
+                                            <span class="vsl-controls">
+                                                <span class="vsl-progress">
+                                                    <span class="vsl-progress-fill" />
+                                                </span>
+                                                <span class="vsl-time">03:12 / 12:47</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="vsl-cta-wrap mk-item">
+                                            <span class="vsl-cta">Quiero empezar</span>
+                                            <span class="vsl-proof">★★★★★ 4,9 · +2.300 negocios</span>
+                                        </div>
+
+                                        <div class="vsl-benefits">
+                                            <span class="vsl-benefit mk-item">Pensado para vender</span>
+                                            <span class="vsl-benefit mk-item">Optimizado</span>
+                                            <span class="vsl-benefit mk-item">Adaptado a celulares</span>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {service.id === "institutional" && (
+                                    <div class="mk-inst">
+                                        <div class="mk-inst-nav mk-item">
+                                            <span class="mk-inst-logo">Empresa</span>
+                                            <span class="mk-inst-links">
+                                                <span>Inicio</span>
+                                                <span>Nosotros</span>
+                                                <span>Servicios</span>
+                                                <span>Contacto</span>
+                                            </span>
+                                        </div>
+                                        <div class="mk-inst-banner mk-item">
+                                            <strong>Más de 20 años acompañando a nuestros clientes</strong>
+                                            <span class="mk-bar mk-bar--60 mk-bar--light" />
+                                        </div>
+                                        <div class="mk-inst-stats">
+                                            <div class="mk-stat mk-item">
+                                                <strong data-count="20">20</strong>
+                                                <span>años</span>
+                                            </div>
+                                            <div class="mk-stat mk-item">
+                                                <strong data-count="500">500</strong>
+                                                <span>clientes</span>
+                                            </div>
+                                            <div class="mk-stat mk-item">
+                                                <strong data-count="12">12</strong>
+                                                <span>sucursales</span>
+                                            </div>
+                                        </div>
+                                        <div class="mk-inst-cards">
+                                            {[0, 1, 2].map(() => (
+                                                <div class="mk-card mk-item">
+                                                    <span class="mk-card-icon" />
+                                                    <span class="mk-bar mk-bar--80" />
+                                                    <span class="mk-bar mk-bar--60" />
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div class="mk-inst-about mk-item">
+                                            <div class="mk-inst-photo">
+                                                <span class="mk-building mk-building--a" />
+                                                <span class="mk-building mk-building--b" />
+                                                <span class="mk-building mk-building--c" />
+                                            </div>
+                                            <div class="mk-inst-about-text">
+                                                <strong>Quiénes somos</strong>
+                                                <span class="mk-bar mk-bar--90" />
+                                                <span class="mk-bar mk-bar--80" />
+                                                <span class="mk-bar mk-bar--60" />
+                                                <span class="mk-inst-btn">Conocenos</span>
+                                            </div>
+                                        </div>
+                                        <div class="mk-inst-logos mk-item">
+                                            <span class="mk-inst-logos-label">Confían en nosotros</span>
+                                            <span class="mk-inst-logo-row">
+                                                <i /><i /><i /><i /><i />
+                                            </span>
+                                        </div>
+                                        <div class="mk-inst-footer mk-item">
+                                            <span /><span /><span />
+                                        </div>
+                                    </div>
+                                )}
+
+                                {service.id === "catalog" && (
+                                    <div class="mk-cat">
+                                        <div class="mk-cat-toolbar mk-item">
+                                            <span class="mk-search">🔍 Buscar productos…</span>
+                                            <span class="mk-cart">
+                                                🛒<span class="mk-cart-badge">3</span>
+                                            </span>
+                                        </div>
+                                        <div class="mk-cat-grid">
+                                            {products.map((product, i) => (
+                                                <div class="mk-product mk-item">
+                                                    <span class="mk-product-img" style={`--tone: ${product.tone}`}>
+                                                        <svg viewBox="0 0 24 24" set:html={productIcons[product.icon]} />
+                                                    </span>
+                                                    <span class="mk-product-name">{product.name}</span>
+                                                    <span class={`mk-product-price ${i === 0 ? "js-price" : ""}`}>
+                                                        {product.price}
+                                                    </span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div class="mk-admin">
+                                            <span class="mk-admin-title">Editar producto</span>
+                                            <span class="mk-admin-row">
+                                                Precio <b class="js-admin-price">$ 9.900</b>
+                                            </span>
+                                            <span class="mk-admin-row">
+                                                Imagen
+                                                <span class="mk-admin-thumb">
+                                                    <svg viewBox="0 0 24 24" set:html={productIcons.shirt} />
+                                                </span>
+                                            </span>
+                                            <span class="mk-admin-row">
+                                                Publicado <b class="mk-toggle" />
+                                            </span>
+                                            <span class="mk-admin-save">Publicar</span>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {service.id === "whatsapp" && (
+                                    <div class="mk-wa">
+                                        <div class="mk-wa-header mk-item">
+                                            <span class="mk-wa-avatar">🤖</span>
+                                            <span class="mk-wa-contact">
+                                                <b>Tu Negocio</b>
+                                                <small>en línea</small>
+                                            </span>
+                                        </div>
+                                        <div class="mk-wa-chat">
+                                            <p class="bubble bubble--out">Hola! Quiero hacer un pedido</p>
+                                            <p class="bubble bubble--in">
+                                                ¡Hola! 👋 Soy el asistente de Tu Negocio. ¿Qué querés hacer?
+                                            </p>
+                                            <div class="bubble bubble--in bubble--options">
+                                                <span>1️⃣ Ver catálogo</span>
+                                                <span>2️⃣ Hacer un pedido</span>
+                                                <span>3️⃣ Hablar con una persona</span>
+                                            </div>
+                                            <p class="bubble bubble--out">2</p>
+                                            <p class="bubble bubble--in">¡Genial! Te paso el menú del día 📋</p>
+                                            <p class="bubble bubble--in bubble--typing">
+                                                <span />
+                                                <span />
+                                                <span />
+                                            </p>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            ))
+        }
+    </div>
+
+    <div class="services-progress" aria-hidden="true">
+        <span class="services-progress-bar"></span>
+    </div>
+</section>
+
+<style>
+    .services {
+        --accent: var(--primary-color);
+        --ink: var(--font-color);
+        --muted: var(--font-muted-color);
+        --paper: #fffef3;
+
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        overflow: hidden;
+        isolation: isolate;
+    }
+
+    /* ---------- Layout base (mobile: paneles apilados) ---------- */
+    .panel {
+        padding: 4rem 1.5rem;
+    }
+
+    .service {
+        display: grid;
+        gap: 2.5rem;
+    }
+
+    .services-progress {
+        display: none;
+    }
+
+    /* ---------- Desktop: track horizontal ---------- */
+    @media (min-width: 768px) {
+        .services {
+            height: 100svh;
+        }
+
+        .services-track {
+            display: flex;
+            width: max-content;
+            height: 100%;
+            will-change: transform;
+        }
+
+        .panel {
+            flex: 0 0 100vw;
+            height: 100%;
+            padding: 0 clamp(2rem, 6vw, 6rem);
+            display: grid;
+            align-items: center;
+        }
+
+        .service {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: clamp(2rem, 5vw, 5rem);
+        }
+
+        .services-progress {
+            display: block;
+            position: absolute;
+            left: clamp(2rem, 6vw, 6rem);
+            right: clamp(2rem, 6vw, 6rem);
+            bottom: 2.5rem;
+            height: 3px;
+            border-radius: 99px;
+            background: color-mix(in srgb, var(--ink) 12%, transparent);
+            overflow: hidden;
+        }
+
+        .services-progress-bar {
+            display: block;
+            height: 100%;
+            background: var(--accent);
+            transform-origin: left center;
+            transform: scaleX(0);
+        }
+    }
+
+    /* ---------- Intro ---------- */
+    .intro-inner {
+        max-width: 52rem;
+    }
+
+    .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .intro-title {
+        font-size: clamp(2.25rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+    }
+
+    .intro-title em {
+        color: var(--accent);
+        font-style: normal;
+    }
+
+    /* Flecha larga dibujada con CSS: línea + punta */
+    .intro-arrow {
+        position: relative;
+        display: none;
+        width: clamp(8rem, 14vw, 12rem);
+        height: 2px;
+        margin-top: 2.5rem;
+        border-radius: 99px;
+        background: var(--accent);
+        animation: nudge 1.4s ease-in-out infinite;
+    }
+
+    .intro-arrow::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        width: 0.9rem;
+        height: 0.9rem;
+        border-top: 2px solid var(--accent);
+        border-right: 2px solid var(--accent);
+        border-radius: 1px;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    @media (min-width: 768px) {
+        .intro-arrow {
+            display: block;
+        }
+    }
+
+    @keyframes nudge {
+        50% {
+            transform: translateX(14px);
+        }
+    }
+
+    /* ---------- Visual del intro: </> + órbitas + terminal ---------- */
+    .intro-visual {
+        display: none;
+    }
+
+    @media (min-width: 768px) {
+        .panel-intro {
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: clamp(2rem, 4vw, 4rem);
+        }
+
+        .intro-visual {
+            display: block;
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            aspect-ratio: 1;
+            justify-self: center;
+            font-family: var(--font-family-mono);
+        }
+    }
+
+    .iv-orbit {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px dashed rgb(255 255 255 / 0.12);
+        animation: orbit 48s linear infinite;
+    }
+
+    .iv-orbit--outer {
+        inset: 2%;
+    }
+
+    .iv-orbit--inner {
+        inset: 20%;
+        border-style: solid;
+        border-color: rgb(229 56 59 / 0.18);
+        animation-duration: 30s;
+        animation-direction: reverse;
+    }
+
+    .iv-node {
+        position: absolute;
+        top: 50%;
+        left: -5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 16px 2px rgb(229 56 59 / 0.7);
+        transform: translateY(-50%);
+    }
+
+    .iv-node--small {
+        left: auto;
+        right: -3px;
+        width: 6px;
+        height: 6px;
+        background: #fff;
+        box-shadow: 0 0 10px rgb(255 255 255 / 0.6);
+    }
+
+    @keyframes orbit {
+        to {
+            rotate: 360deg;
+        }
+    }
+
+    .iv-glyph-wrap {
+        position: absolute;
+        inset: 0 0 18% 0;
+        display: grid;
+        place-items: center;
+    }
+
+    .iv-glyph {
+        font-size: clamp(6rem, 13vw, 12rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.08em;
+        background: linear-gradient(180deg, #ff7275 0%, var(--accent) 45%, #7d1416 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px rgb(229 56 59 / 0.45));
+    }
+
+    .iv-terminal {
+        position: absolute;
+        right: -4%;
+        bottom: 4%;
+        width: 70%;
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgb(16 18 23 / 0.78);
+        border: 1px solid rgb(255 255 255 / 0.1);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.05),
+            0 30px 60px -20px rgb(0 0 0 / 0.9);
+        backdrop-filter: blur(12px);
+    }
+
+    .iv-term-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.55rem 0.8rem;
+        border-bottom: 1px solid rgb(255 255 255 / 0.07);
+    }
+
+    .iv-term-bar span {
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: rgb(255 255 255 / 0.16);
+    }
+
+    .iv-term-bar span:first-child {
+        background: var(--accent);
+    }
+
+    .iv-term-bar b {
+        margin-left: auto;
+        font-family: var(--font-family-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        color: var(--muted);
+    }
+
+    .iv-term-body {
+        display: grid;
+        gap: 0.3rem;
+        padding: 0.85rem 1rem 1rem;
+        font-size: clamp(0.68rem, 0.85vw, 0.82rem);
+    }
+
+    .iv-line {
+        color: var(--ink);
+        white-space: nowrap;
+    }
+
+    .iv-line--bad {
+        color: var(--muted);
+    }
+
+    .iv-line--bad::first-letter {
+        color: var(--accent);
+    }
+
+    .iv-ps {
+        color: var(--accent);
+    }
+
+    .iv-cursor {
+        display: inline-block;
+        width: 0.55em;
+        height: 1em;
+        margin-left: 0.2em;
+        vertical-align: -0.15em;
+        background: var(--accent);
+        animation: iv-blink 1s steps(1) infinite;
+    }
+
+    @keyframes iv-blink {
+        50% {
+            opacity: 0;
+        }
+    }
+
+    .iv-token {
+        position: absolute;
+        padding: 0.3rem 0.6rem;
+        border-radius: 8px;
+        border: 1px solid rgb(255 255 255 / 0.1);
+        background: rgb(255 255 255 / 0.03);
+        font-family: var(--font-family-mono);
+        font-size: 0.8rem;
+        color: var(--muted);
+    }
+
+    .iv-token--a {
+        top: 8%;
+        right: 14%;
+        color: var(--accent);
+    }
+
+    .iv-token--b {
+        top: 30%;
+        left: -2%;
+    }
+
+    .iv-token--c {
+        bottom: 18%;
+        left: 8%;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .iv-orbit,
+        .iv-cursor {
+            animation: none;
+        }
+    }
+
+    /* ---------- Texto de cada servicio ---------- */
+    .service-number {
+        display: block;
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent);
+        font-family: var(--font-family-heading);
+        margin-bottom: 0.75rem;
+    }
+
+    .service-tagline {
+        color: var(--accent);
+        font-size: clamp(1.1rem, 1.4vw, 1.3rem);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .service-title {
+        font-size: clamp(1.9rem, 3.4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 1rem;
+    }
+
+    .service-description {
+        font-size: clamp(1.08rem, 1.25vw, 1.2rem);
+        line-height: 1.65;
+        color: #c9cbd1;
+        max-width: 36rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .service-features {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    .service-features li {
+        position: relative;
+        padding-left: 1.7rem;
+        font-size: clamp(1.05rem, 1.2vw, 1.15rem);
+        color: #f3f3f1;
+    }
+
+    .service-features li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.45em;
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 3px;
+        background: var(--accent);
+        transform: rotate(45deg);
+    }
+
+    /* ---------- Ventana de navegador (CSS) ---------- */
+    .window-wrap {
+        perspective: 1200px;
+    }
+
+    .window {
+        /* El contenido de las ventanas sigue siendo una "página" clara */
+        --ink: #2a2622;
+        --muted: #666;
+
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        box-shadow:
+            0 0 0 1px rgb(0 0 0 / 0.4),
+            0 30px 70px -20px rgb(0 0 0 / 0.9),
+            0 0 70px -20px rgb(229 56 59 / 0.3);
+        aspect-ratio: 16 / 11;
+        display: flex;
+        flex-direction: column;
+        transform-origin: center bottom;
+    }
+
+    .window-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.7rem 0.9rem;
+        background: #f3f1ea;
+        border-bottom: 1px solid #e6e2d6;
+    }
+
+    .dot {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+    }
+
+    .dot--red {
+        background: #ff5f57;
+    }
+    .dot--yellow {
+        background: #febc2e;
+    }
+    .dot--green {
+        background: #28c840;
+    }
+
+    .window-url {
+        flex: 1;
+        margin-left: 0.8rem;
+        padding: 0.25rem 0.8rem;
+        border-radius: 99px;
+        background: #fff;
+        font-size: 0.72rem;
+        color: #8a8577;
+        text-align: center;
+        max-width: 60%;
+        margin-inline: auto;
+    }
+
+    .window-body {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+        font-size: clamp(0.62rem, 0.9vw, 0.82rem);
+    }
+
+    /* Elementos genéricos del mockup */
+    .mk-bar {
+        display: block;
+        height: 0.5em;
+        border-radius: 99px;
+        background: #e9e5da;
+    }
+    .mk-bar--90 {
+        width: 90%;
+    }
+    .mk-bar--80 {
+        width: 80%;
+    }
+    .mk-bar--70 {
+        width: 70%;
+    }
+    .mk-bar--60 {
+        width: 60%;
+    }
+    .mk-bar--light {
+        background: rgb(255 255 255 / 0.45);
+    }
+
+    /* ---------- Mockup: Landing (VSL) — grafito + rojo, a tono con el portfolio ---------- */
+    .vsl {
+        --vsl-bg: #1b1c20;
+        --vsl-text: #f5f5f4;
+        --vsl-muted: #a1a1aa;
+        --vsl-accent: #e5383b;
+
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.9em;
+        padding: 1em 1.6em 1.1em;
+        background:
+            radial-gradient(ellipse 70% 50% at 50% 0%, rgb(229 56 59 / 0.14), transparent 70%),
+            linear-gradient(180deg, #2a2b30 0%, var(--vsl-bg) 100%);
+        text-align: center;
+    }
+
+    .vsl-nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .vsl-logo {
+        font-family: var(--font-family-heading);
+        font-weight: 800;
+        font-size: 1.15em;
+        letter-spacing: -0.02em;
+        color: var(--vsl-text);
+    }
+
+    .vsl-logo b {
+        color: var(--vsl-accent);
+    }
+
+    .vsl-badge {
+        font-size: 0.75em;
+        font-weight: 600;
+        padding: 0.3em 0.8em;
+        border-radius: 99px;
+        color: #ff8a8c;
+        background: rgb(229 56 59 / 0.12);
+        border: 1px solid rgb(229 56 59 / 0.35);
+    }
+
+    .vsl-head {
+        display: grid;
+        gap: 0.35em;
+        justify-items: center;
+    }
+
+    .vsl-kicker {
+        font-size: 0.75em;
+        font-weight: 600;
+        color: var(--vsl-muted);
+    }
+
+    .vsl-headline {
+        max-width: 26em;
+        font-size: 1.7em;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--vsl-text);
+    }
+
+    .vsl-headline em {
+        font-style: normal;
+        color: var(--vsl-accent);
+    }
+
+    /* Video placeholder */
+    .vsl-video {
+        position: relative;
+        width: 66%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 72% 28%, rgb(229 56 59 / 0.22), transparent 55%),
+            linear-gradient(135deg, #3a3b41 0%, #18191c 100%);
+        border: 1px solid rgb(255 255 255 / 0.12);
+        box-shadow:
+            0 0 0 4px rgb(229 56 59 / 0.1),
+            0 18px 36px -16px rgb(0 0 0 / 0.8);
+    }
+
+    .vsl-sound {
+        position: absolute;
+        top: 0.6em;
+        left: 0.6em;
+        z-index: 2;
+        padding: 0.25em 0.6em;
+        border-radius: 5px;
+        font-size: 0.7em;
+        font-weight: 600;
+        color: #fff;
+        background: var(--vsl-accent);
+    }
+
+    /* Silueta del presentador */
+    .vsl-person {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: 40%;
+        height: 80%;
+        transform: translateX(-50%);
+    }
+
+    .vsl-person-head {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 46%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #5a5b62, #44454b);
+        transform: translateX(-50%);
+    }
+
+    .vsl-person-body {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 46%;
+        border-radius: 45% 45% 0 0;
+        background: linear-gradient(180deg, #4d4e55, #333439);
+    }
+
+    .vsl-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 3.4em;
+        height: 3.4em;
+        margin: -1.7em 0 0 -1.7em;
+        border-radius: 50%;
+        background: var(--vsl-accent);
+        box-shadow:
+            0 0 0 0.45em rgb(229 56 59 / 0.25),
+            0 10px 24px -8px rgb(0 0 0 / 0.6);
+    }
+
+    .vsl-play-icon {
+        width: 0;
+        height: 0;
+        margin-left: 0.2em;
+        border-style: solid;
+        border-width: 0.6em 0 0.6em 1em;
+        border-color: transparent transparent transparent #fff;
+    }
+
+    .vsl-controls {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+        padding: 0.8em 0.7em 0.5em;
+        background: linear-gradient(0deg, rgb(0 0 0 / 0.65), transparent);
+    }
+
+    .vsl-progress {
+        flex: 1;
+        height: 0.25em;
+        border-radius: 99px;
+        background: rgb(255 255 255 / 0.25);
+        overflow: hidden;
+    }
+
+    .vsl-progress-fill {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--vsl-accent);
+        transform-origin: left center;
+        transform: scaleX(0.25);
+    }
+
+    .vsl-time {
+        font-size: 0.65em;
+        font-variant-numeric: tabular-nums;
+        color: rgb(255 255 255 / 0.85);
+    }
+
+    .vsl-cta-wrap {
+        display: grid;
+        gap: 0.4em;
+        justify-items: center;
+    }
+
+    .vsl-cta {
+        padding: 0.7em 2.2em;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #f04a4d, var(--vsl-accent));
+        color: #fff;
+        font-weight: 800;
+        box-shadow: 0 10px 24px -10px rgb(229 56 59 / 0.8);
+    }
+
+    .vsl-proof {
+        font-size: 0.72em;
+        color: var(--vsl-muted);
+    }
+
+    /* Etiquetas destacadas: check rojo + borde con brillo + destello que las recorre */
+    .vsl-benefits {
+        margin-top: auto;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6em;
+    }
+
+    .vsl-benefit {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5em;
+        padding: 0.6em 0.4em;
+        border-radius: 8px;
+        background: linear-gradient(180deg, rgb(229 56 59 / 0.16), rgb(229 56 59 / 0.06));
+        border: 1px solid rgb(229 56 59 / 0.45);
+        box-shadow:
+            inset 0 1px 0 rgb(255 255 255 / 0.08),
+            0 0 16px -6px rgb(229 56 59 / 0.6);
+        color: var(--vsl-text);
+        font-size: 0.85em;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .vsl-benefit::before {
+        content: "";
+        flex: none;
+        width: 1.1em;
+        height: 1.1em;
+        border-radius: 50%;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+                center / 65% no-repeat,
+            var(--vsl-accent);
+        box-shadow: 0 0 10px rgb(229 56 59 / 0.7);
+    }
+
+    .vsl-benefit::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -60%;
+        width: 50%;
+        background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.22), transparent);
+        transform: skewX(-20deg);
+        animation: vsl-shine 4s ease-in-out infinite;
+    }
+
+    .vsl-benefit:nth-child(2)::after {
+        animation-delay: 0.35s;
+    }
+
+    .vsl-benefit:nth-child(3)::after {
+        animation-delay: 0.7s;
+    }
+
+    @keyframes vsl-shine {
+        0%,
+        55% {
+            left: -60%;
+        }
+        85%,
+        100% {
+            left: 130%;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .vsl-benefit::after {
+            animation: none;
+            display: none;
+        }
+    }
+
+    /* ---------- Mockup: Institucional ---------- */
+    .mk-inst {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+        padding: 1em 1.4em 0;
+    }
+
+    .mk-inst-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mk-inst-logo {
+        font-weight: 800;
+        color: #1f3a5f;
+        letter-spacing: -0.02em;
+        font-size: 1.15em;
+    }
+
+    .mk-inst-links {
+        display: flex;
+        gap: 1.1em;
+    }
+
+    .mk-inst-links span {
+        font-size: 0.85em;
+        color: #4a5568;
+    }
+
+    .mk-inst-banner {
+        display: grid;
+        gap: 0.7em;
+        padding: 1.6em;
+        border-radius: 12px;
+        background: linear-gradient(120deg, #1f3a5f, #33598a);
+    }
+
+    .mk-inst-banner strong {
+        color: #fff;
+        font-size: 1.45em;
+        line-height: 1.15;
+        max-width: 70%;
+    }
+
+    .mk-inst-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8em;
+    }
+
+    .mk-stat {
+        display: flex;
+        align-items: baseline;
+        gap: 0.35em;
+        padding: 0.6em 0.8em;
+        border-radius: 10px;
+        background: #f2f5f9;
+    }
+
+    .mk-stat strong {
+        font-size: 1.5em;
+        color: #1f3a5f;
+    }
+
+    .mk-stat strong::before {
+        content: "+";
+    }
+
+    .mk-stat span {
+        font-size: 0.85em;
+        color: #4a5568;
+    }
+
+    .mk-inst-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8em;
+    }
+
+    .mk-card {
+        display: grid;
+        gap: 0.5em;
+        padding: 0.9em;
+        border-radius: 10px;
+        border: 1px solid #e6ebf2;
+    }
+
+    .mk-card-icon {
+        width: 1.8em;
+        height: 1.8em;
+        border-radius: 8px;
+        background: #dbe6f5;
+    }
+
+    /* Sección "Quiénes somos": foto ilustrada + texto */
+    .mk-inst-about {
+        flex: 1;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 1.2em;
+        align-items: stretch;
+    }
+
+    .mk-inst-photo {
+        position: relative;
+        min-height: 6em;
+        border-radius: 10px;
+        overflow: hidden;
+        background:
+            radial-gradient(circle at 78% 22%, #fff6d8 0 9%, transparent 10%),
+            linear-gradient(170deg, #dbe6f5 0%, #b9cbe5 100%);
+    }
+
+    .mk-building {
+        position: absolute;
+        bottom: 0;
+        border-radius: 3px 3px 0 0;
+        background-color: #33598a;
+        background-image: radial-gradient(rgb(255 255 255 / 0.55) 1.1px, transparent 1.5px);
+        background-size: 0.75em 0.85em;
+        background-position: 0.2em 0.35em;
+    }
+
+    .mk-building--a {
+        left: 10%;
+        width: 26%;
+        height: 58%;
+    }
+
+    .mk-building--b {
+        left: 38%;
+        width: 30%;
+        height: 82%;
+        background-color: #1f3a5f;
+    }
+
+    .mk-building--c {
+        left: 70%;
+        width: 22%;
+        height: 46%;
+        background-color: #4a72a6;
+    }
+
+    .mk-inst-about-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.55em;
+    }
+
+    .mk-inst-about-text strong {
+        font-size: 1.15em;
+        color: #1f3a5f;
+        margin-bottom: 0.2em;
+    }
+
+    .mk-inst-btn {
+        align-self: flex-start;
+        margin-top: 0.4em;
+        padding: 0.45em 1em;
+        border-radius: 6px;
+        background: #1f3a5f;
+        color: #fff;
+        font-size: 0.85em;
+        font-weight: 600;
+    }
+
+    /* Franja de logos de clientes */
+    .mk-inst-logos {
+        display: flex;
+        align-items: center;
+        gap: 1em;
+        padding: 0.6em 0.8em;
+        border-radius: 8px;
+        background: #f2f5f9;
+    }
+
+    .mk-inst-logos-label {
+        flex: none;
+        font-size: 0.75em;
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    .mk-inst-logo-row {
+        flex: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.8em;
+    }
+
+    .mk-inst-logo-row i {
+        flex: 1;
+        height: 0.9em;
+        border-radius: 4px;
+        background: #cfd8e4;
+    }
+
+    .mk-inst-logo-row i:nth-child(even) {
+        border-radius: 99px;
+        background: #d9e0ea;
+    }
+
+    .mk-inst-footer {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        gap: 1.2em;
+        height: 2.2em;
+        margin-inline: -1.4em;
+        padding-inline: 1.4em;
+        background: #1f3a5f;
+    }
+
+    .mk-inst-footer span {
+        width: 4em;
+        height: 0.4em;
+        border-radius: 99px;
+        background: rgb(255 255 255 / 0.3);
+    }
+
+    .mk-inst-footer span:first-child {
+        width: 5.5em;
+        background: rgb(255 255 255 / 0.6);
+    }
+
+    /* ---------- Mockup: Catálogo ---------- */
+    .mk-cat {
+        height: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+        padding: 1em 1.3em;
+        background: #fbfaf7;
+    }
+
+    .mk-cat-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1em;
+    }
+
+    .mk-search {
+        flex: 1;
+        max-width: 60%;
+        padding: 0.5em 0.9em;
+        border-radius: 8px;
+        background: #fff;
+        border: 1px solid #ebe6da;
+        color: #9a9486;
+    }
+
+    .mk-cart {
+        position: relative;
+        font-size: 1.3em;
+    }
+
+    .mk-cart-badge {
+        position: absolute;
+        top: -0.45em;
+        right: -0.6em;
+        min-width: 1.3em;
+        padding: 0 0.3em;
+        border-radius: 99px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.55em;
+        font-weight: 700;
+        line-height: 1.3em;
+        text-align: center;
+    }
+
+    .mk-cat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8em;
+        padding-right: 30%;
+    }
+
+    .mk-product {
+        display: grid;
+        gap: 0.3em;
+        padding: 0.5em;
+        border-radius: 10px;
+        background: #fff;
+        border: 1px solid #efeadf;
+    }
+
+    .mk-product-img {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 4 / 3;
+        border-radius: 7px;
+        background: var(--tone);
+    }
+
+    .mk-product-img svg,
+    .mk-admin-thumb svg {
+        width: 42%;
+        height: auto;
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.75;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .mk-product-name {
+        font-size: 0.85em;
+        color: var(--ink);
+    }
+
+    .mk-product-price {
+        font-weight: 700;
+        color: var(--accent);
+        border-radius: 4px;
+        justify-self: start;
+        padding: 0 0.2em;
+        margin-left: -0.2em;
+    }
+
+    .mk-admin {
+        position: absolute;
+        top: 3.6em;
+        right: 1.3em;
+        width: 27%;
+        display: grid;
+        gap: 0.7em;
+        padding: 0.9em;
+        border-radius: 12px;
+        background: #fff7f5;
+        border: 1px solid #f3d6d0;
+        box-shadow: 0 16px 30px -12px rgb(120 30 30 / 0.3);
+    }
+
+    .mk-admin-title {
+        color: var(--accent);
+        font-weight: 700;
+        padding-bottom: 0.5em;
+        border-bottom: 1px solid #f3d6d0;
+    }
+
+    .mk-admin-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #7a6f6a;
+        font-size: 0.85em;
+    }
+
+    .mk-admin-row b {
+        color: var(--ink);
+    }
+
+    .mk-admin-thumb {
+        display: grid;
+        place-items: center;
+        width: 2.4em;
+        height: 2em;
+        border-radius: 5px;
+        background: #f8ddd4;
+    }
+
+    .mk-admin-thumb svg {
+        width: 70%;
+    }
+
+    .mk-toggle {
+        position: relative;
+        width: 2.2em;
+        height: 1.2em;
+        border-radius: 99px;
+        background: #28c840;
+    }
+
+    .mk-toggle::after {
+        content: "";
+        position: absolute;
+        top: 0.15em;
+        right: 0.15em;
+        width: 0.9em;
+        height: 0.9em;
+        border-radius: 50%;
+        background: #fff;
+    }
+
+    .mk-admin-save {
+        text-align: center;
+        padding: 0.45em;
+        border-radius: 7px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+    }
+
+    /* ---------- Mockup: WhatsApp ---------- */
+    .mk-wa {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        background: #efeae2;
+    }
+
+    .mk-wa-header {
+        display: flex;
+        align-items: center;
+        gap: 0.7em;
+        padding: 0.7em 1.1em;
+        background: #075e54;
+    }
+
+    .mk-wa-avatar {
+        display: grid;
+        place-items: center;
+        width: 2.2em;
+        height: 2.2em;
+        border-radius: 50%;
+        background: #dcf8c6;
+        font-size: 1.1em;
+    }
+
+    .mk-wa-contact {
+        display: grid;
+        line-height: 1.2;
+    }
+
+    .mk-wa-contact b {
+        color: #fff;
+    }
+
+    .mk-wa-contact small {
+        color: #b7e4dc;
+    }
+
+    .mk-wa-chat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55em;
+        padding: 1em 1.2em;
+        background-image: radial-gradient(rgb(0 0 0 / 0.04) 1px, transparent 1px);
+        background-size: 14px 14px;
+    }
+
+    .bubble {
+        max-width: 68%;
+        padding: 0.55em 0.85em;
+        border-radius: 10px;
+        color: #111b21;
+        line-height: 1.35;
+        box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+    }
+
+    .bubble--in {
+        align-self: flex-start;
+        background: #fff;
+        border-top-left-radius: 2px;
+        transform-origin: left top;
+    }
+
+    .bubble--out {
+        align-self: flex-end;
+        background: #d9fdd3;
+        border-top-right-radius: 2px;
+        transform-origin: right top;
+    }
+
+    .bubble--options {
+        display: grid;
+        gap: 0.35em;
+    }
+
+    .bubble--options span {
+        padding: 0.35em 0.6em;
+        border-radius: 6px;
+        background: #f0f2f5;
+        color: #027eb5;
+        font-weight: 600;
+    }
+
+    .bubble--typing {
+        display: flex;
+        gap: 0.3em;
+        padding: 0.75em 0.9em;
+    }
+
+    .bubble--typing span {
+        width: 0.45em;
+        height: 0.45em;
+        border-radius: 50%;
+        background: #8696a0;
+        animation: typing 1s ease-in-out infinite;
+    }
+
+    .bubble--typing span:nth-child(2) {
+        animation-delay: 0.15s;
+    }
+    .bubble--typing span:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    @keyframes typing {
+        0%,
+        60%,
+        100% {
+            transform: translateY(0);
+            opacity: 0.5;
+        }
+        30% {
+            transform: translateY(-0.3em);
+            opacity: 1;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .intro-arrow,
+        .bubble--typing span {
+            animation: none;
+        }
+    }
+</style>
+
+<script>
+    import { gsap, ScrollTrigger } from "@/scripts/gsap";
+
+    const section = document.querySelector<HTMLElement>("#servicios");
+
+    if (section) {
+        const track = section.querySelector<HTMLElement>(".services-track")!;
+        const panels = gsap.utils.toArray<HTMLElement>(".panel", section);
+        const services = gsap.utils.toArray<HTMLElement>(".service", section);
+        const progressBar = section.querySelector<HTMLElement>(".services-progress-bar");
+
+        /** Construye la animación de entrada de un servicio (copy + ventana + extras por tipo). */
+        function buildServiceTimeline(service: HTMLElement) {
+            const q = gsap.utils.selector(service);
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            tl.from(q(".service-number"), { xPercent: -30, autoAlpha: 0, duration: 0.8 })
+                .from(
+                    q(".service-tagline, .service-title, .service-description, .service-features li"),
+                    { y: 30, autoAlpha: 0, duration: 0.6, stagger: 0.08 },
+                    "<0.1",
+                )
+                .from(
+                    q(".window"),
+                    { y: 80, rotationX: 12, scale: 0.9, autoAlpha: 0, duration: 0.9, ease: "power4.out" },
+                    0.1,
+                )
+                .from(q(".mk-item"), { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.06 }, 0.45);
+
+            switch (service.dataset.service) {
+                case "landing":
+                    // El presentador aparece, el botón de play "late" y el video empieza a avanzar
+                    tl.from(q(".vsl-person"), { yPercent: 30, autoAlpha: 0, duration: 0.8 }, 0.75)
+                        .from(q(".vsl-play"), { scale: 0, duration: 0.5, ease: "back.out(2)" }, 0.95)
+                        .to(q(".vsl-play"), { scale: 1.12, duration: 0.2, yoyo: true, repeat: 1, ease: "power1.inOut" })
+                        .fromTo(
+                            q(".vsl-progress-fill"),
+                            { scaleX: 0 },
+                            { scaleX: 0.25, duration: 1.2, ease: "power1.inOut" },
+                            "<",
+                        )
+                        .to(q(".vsl-cta"), { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" });
+                    break;
+
+                case "institutional":
+                    q(".mk-stat strong").forEach((el: Element) => {
+                        tl.from(
+                            el,
+                            {
+                                textContent: 0,
+                                duration: 1.2,
+                                ease: "power2.out",
+                                snap: { textContent: 1 },
+                            },
+                            0.8,
+                        );
+                    });
+                    break;
+
+                case "catalog":
+                    tl.from(q(".mk-admin"), { x: 40, autoAlpha: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.9)
+                        .to(q(".js-admin-price"), { text: "$ 8.500", duration: 0.4, ease: "none" }, "+=0.3")
+                        .to(q(".mk-admin-save"), { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 })
+                        .to(q(".js-price"), { text: "$ 8.500", duration: 0.3, ease: "none" })
+                        .fromTo(
+                            q(".js-price"),
+                            { backgroundColor: "rgba(40, 200, 64, 0.35)" },
+                            { backgroundColor: "rgba(40, 200, 64, 0)", duration: 1 },
+                            "<",
+                        )
+                        .from(q(".mk-cart-badge"), { scale: 0, duration: 0.4, ease: "back.out(3)" }, "<");
+                    break;
+
+                case "whatsapp":
+                    tl.from(
+                        q(".bubble"),
+                        { y: 14, scale: 0.85, autoAlpha: 0, duration: 0.35, stagger: 0.45, ease: "back.out(1.7)" },
+                        0.7,
+                    );
+                    break;
+            }
+
+            return tl;
+        }
+
+        const mm = gsap.matchMedia();
+
+        mm.add(
+            {
+                isDesktop: "(min-width: 768px)",
+                isMobile: "(max-width: 767px)",
+                reduceMotion: "(prefers-reduced-motion: reduce)",
+            },
+            (context) => {
+                const { isDesktop, reduceMotion } = context.conditions as Record<string, boolean>;
+
+                // Sin animaciones: el contenido queda visible y estático (en desktop sigue siendo horizontal con scroll nativo del pin).
+                if (reduceMotion) {
+                    if (isDesktop) {
+                        gsap.to(track, {
+                            x: () => -(track.scrollWidth - window.innerWidth),
+                            ease: "none",
+                            scrollTrigger: {
+                                trigger: section,
+                                pin: true,
+                                scrub: true,
+                                end: () => `+=${track.scrollWidth - window.innerWidth}`,
+                                invalidateOnRefresh: true,
+                            },
+                        });
+                    }
+                    return;
+                }
+
+                if (isDesktop) {
+                    // Distancia exacta = (paneles - 1) × ancho de panel, así el snap cae justo en cada panel
+                    const distance = () => panels[0].offsetWidth * (panels.length - 1);
+
+                    // Velocidad del scroll horizontal: 1 = 1px vertical por 1px horizontal; más alto = más rápido.
+                    const SCROLL_SPEED = 2.2;
+
+                    // Scroll horizontal "falso": se pinea la sección y se mueve el track (hijo) en X.
+                    const scrollTween = gsap.to(track, {
+                        x: () => -distance(),
+                        ease: "none", // obligatorio para containerAnimation
+                        scrollTrigger: {
+                            trigger: section,
+                            pin: true,
+                            scrub: 0.6,
+                            start: "top top",
+                            end: () => `+=${distance() / SCROLL_SPEED}`,
+                            invalidateOnRefresh: true,
+                            // Se auto-acomoda en cada panel al soltar el scroll
+                            snap: {
+                                snapTo: 1 / (panels.length - 1),
+                                duration: { min: 0.2, max: 0.6 },
+                                delay: 0.1,
+                                ease: "power1.inOut",
+                            },
+                            onUpdate: (self) => {
+                                if (progressBar) gsap.set(progressBar, { scaleX: self.progress });
+                            },
+                        },
+                    });
+
+                    // Intro: el título se desplaza más lento que el track (parallax).
+                    gsap.to(".intro-inner", {
+                        xPercent: 40,
+                        autoAlpha: 0,
+                        ease: "none",
+                        scrollTrigger: {
+                            containerAnimation: scrollTween,
+                            trigger: ".panel-intro",
+                            start: "left left",
+                            end: "right left",
+                            scrub: true,
+                        },
+                    });
+
+                    // ---- Visual del intro (</> + terminal) ----
+                    const iv = gsap.utils.selector(section.querySelector(".intro-visual"));
+
+                    // Flotación suave y desfasada
+                    gsap.to(iv(".iv-glyph"), { y: -16, duration: 4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+                    gsap.to(iv(".iv-terminal"), {
+                        y: -10,
+                        duration: 3.2,
+                        ease: "sine.inOut",
+                        yoyo: true,
+                        repeat: -1,
+                        delay: 0.6,
+                    });
+                    gsap.to(iv(".iv-token"), {
+                        y: -12,
+                        duration: (i: number) => 2.6 + i * 0.6,
+                        delay: (i: number) => i * 0.4,
+                        ease: "sine.inOut",
+                        yoyo: true,
+                        repeat: -1,
+                    });
+
+                    // La terminal "escribe" sus líneas al llegar a la sección
+                    gsap.timeline({
+                        scrollTrigger: { trigger: section, start: "top 65%", toggleActions: "play none none reverse" },
+                    })
+                        .from(iv(".iv-glyph"), { scale: 0.7, autoAlpha: 0, duration: 1, ease: "expo.out" })
+                        .from(iv(".iv-terminal"), { y: 40, autoAlpha: 0, duration: 0.8, ease: "power3.out" }, 0.2)
+                        .from(iv(".iv-line"), { x: -8, autoAlpha: 0, duration: 0.25, stagger: 0.28 }, 0.6)
+                        .from(iv(".iv-token"), { scale: 0.6, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, 0.5);
+
+                    // Se va hacia la izquierda un poco más rápido que el track al avanzar
+                    gsap.to(".intro-visual", {
+                        xPercent: -30,
+                        autoAlpha: 0.2,
+                        ease: "none",
+                        scrollTrigger: {
+                            containerAnimation: scrollTween,
+                            trigger: ".panel-intro",
+                            start: "left left",
+                            end: "right left",
+                            scrub: true,
+                        },
+                    });
+
+                    services.forEach((service) => {
+                        // Entrada al llegar el panel
+                        const tl = buildServiceTimeline(service);
+                        ScrollTrigger.create({
+                            animation: tl,
+                            containerAnimation: scrollTween,
+                            trigger: service,
+                            start: "left 65%",
+                            toggleActions: "play none none reverse",
+                        });
+
+                        // Parallax de la ventana mientras atraviesa la pantalla
+                        gsap.fromTo(
+                            service.querySelector(".window-wrap"),
+                            { x: 120 },
+                            {
+                                x: -120,
+                                ease: "none",
+                                scrollTrigger: {
+                                    containerAnimation: scrollTween,
+                                    trigger: service,
+                                    start: "left right",
+                                    end: "right left",
+                                    scrub: true,
+                                },
+                            },
+                        );
+                    });
+                } else {
+                    // Mobile: paneles apilados verticalmente, cada uno se anima al entrar.
+                    gsap.from(".intro-inner", {
+                        y: 40,
+                        autoAlpha: 0,
+                        duration: 0.8,
+                        ease: "power3.out",
+                        scrollTrigger: { trigger: ".panel-intro", start: "top 80%" },
+                    });
+
+                    services.forEach((service) => {
+                        ScrollTrigger.create({
+                            animation: buildServiceTimeline(service),
+                            trigger: service,
+                            start: "top 75%",
+                            toggleActions: "play none none none",
+                        });
+                    });
+                }
+            },
+        );
+    }
+</script>

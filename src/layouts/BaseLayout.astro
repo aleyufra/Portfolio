@@ -1,0 +1,51 @@
+---
+import Header from "@/components/Header.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
+import "../styles/global.css";
+
+export interface Props {
+    title: string;
+    description?: string;
+    /** En la home el título va como "Almar | …"; en el resto "… | Almar" */
+    isHome?: boolean;
+}
+
+const SITE_NAME = "Almar";
+
+const {
+    title,
+    description = "Almar: desarrollo web, landing pages, catálogos online, sistemas a medida y automatización de WhatsApp. Jujuy, Argentina.",
+    isHome = false,
+} = Astro.props;
+
+const fullTitle = isHome ? `${SITE_NAME} | ${title}` : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+---
+
+<html lang="es-AR">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#0b0c0f" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content={SITE_NAME} />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content="es_AR" />
+	</head>
+	<body class="bg-background font-color">
+		<Header />
+		<main class="max-w-350 mx-auto pt-(--nav-offset)">
+			<slot />
+		</main>
+		<WhatsAppButton />
+	</body>
+</html>

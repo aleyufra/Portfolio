@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/jetbrains-mono";
+
+:root {
+    /* Paleta oscura tecnológica: grafito + rojo + blanco */
+    --bg-color: #0b0c0f;
+    --surface-color: #14161b;
+    --line-color: rgb(255 255 255 / 0.09);
+
+    --primary-color: #e5383b;
+    --primary-deep: #a81e1e;
+
+    --font-family-sans: "Inter", sans-serif;
+    --font-family-serif: "Merriweather", serif;
+    --font-family-heading: "Onest Variable", system-ui, sans-serif;
+    --font-family-mono: "JetBrains Mono Variable", Consolas, ui-monospace, monospace;
+    --font-color: #f3f3f1;
+    --font-muted-color: #9a9ca5;
+
+    --header-font-color: #fff;
+    --header-font-muted-color: #ccc;
+
+    --font-size-base: 16px;
+    --font-size-lg: 18px;
+
+    /* Espacio que ocupa el navbar flotante */
+    --nav-offset: 5.5rem;
+
+    color-scheme: dark;
+}
+
+.bg-background {
+    background-color: var(--bg-color);
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--primary-color) 45%, transparent);
+    color: #fff;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--font-color);
+    font-family: var(--font-family-heading);
+}
+
+strong, b {
+    font-family: var(--font-family-heading);
+}
+
+p, span, a, li {
+    color: var(--font-muted-color);
+}
+
+/* Evita scroll horizontal por secciones full-bleed (100vw) sin romper position: sticky/fixed */
+html {
+    overflow-x: clip;
+    /* Barra de scroll roja (Firefox y Chrome/Edge modernos) */
+    scrollbar-color: var(--primary-color) var(--bg-color);
+}
+
+/* Safari y navegadores WebKit sin soporte de scrollbar-color */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 99px;
+    border: 2px solid var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff5457;
+}
