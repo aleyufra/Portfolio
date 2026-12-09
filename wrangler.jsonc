@@ -1,0 +1,10 @@
+{
+	// Sitio 100% estático: el Worker solo sirve lo que genera `astro build` en dist/.
+	// Con este archivo, `wrangler deploy` ya no intenta autoconfigurar el proyecto (astro add cloudflare).
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "portfolio",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist"
+	}
+}
