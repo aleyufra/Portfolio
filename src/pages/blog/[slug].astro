@@ -3,6 +3,13 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import type { GetStaticPaths } from "astro";
 
+/**
+ * Ruta dinámica: el sitio es estático, así que en el build Astro llama a getStaticPaths
+ * para saber qué páginas generar. Devolvemos una por post:
+ * - `params.slug` → define la URL (/blog/<id-del-post>).
+ * - `props.post`  → llega a esta misma página como Astro.props, sin volver a buscarlo.
+ * `satisfies GetStaticPaths` hace que TypeScript valide la forma del retorno sin perder los tipos inferidos.
+ */
 export const getStaticPaths = (async () => {
     const posts = await getCollection("postCollection");
 
@@ -13,6 +20,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
+// render() convierte el Markdown del post en un componente (<Content />) listo para insertar
 const { Content } = await render(post);
 ---
 

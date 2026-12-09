@@ -1,19 +1,5 @@
 ---
-const links = [
-    { label: "Inicio", href: "/" },
-    { label: "Servicios", href: "/#servicios" },
-    { label: "Proyectos", href: "/#proyectos" },
-    { label: "Sobre mí", href: "/sobre-mi" },
-    { label: "Contacto", href: "/#contacto" },
-];
-
-// TODO: completar con los links reales de cada red
-const socials = [
-    { id: "linkedin", label: "LinkedIn", href: "#" },
-    { id: "github", label: "GitHub", href: "#" },
-    { id: "tiktok", label: "TikTok", href: "#" },
-    { id: "instagram", label: "Instagram", href: "#" },
-];
+import { navLinks as links, socials } from "@/data/site";
 
 const current = Astro.url.pathname;
 ---
@@ -36,7 +22,7 @@ const current = Astro.url.pathname;
                     <li>
                         <a
                             href={link.href}
-                            class="nav-link"
+                            class:list={["nav-link", { "is-active": link.href === current }]}
                             aria-current={link.href === current ? "page" : undefined}
                         >
                             {link.label}
@@ -46,6 +32,7 @@ const current = Astro.url.pathname;
             }
         </ul>
 
+        <div class="nav-actions">
         <ul class="nav-socials">
             {
                 socials.map((social) => (
@@ -84,6 +71,18 @@ const current = Astro.url.pathname;
                 ))
             }
         </ul>
+
+            {/* Botón de tema: muestra la luna en modo claro y el sol en modo oscuro (el modo al que se cambia) */}
+            <button class="theme-toggle" type="button" aria-label="Cambiar a modo claro" title="Cambiar tema">
+                <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                </svg>
+                <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+                </svg>
+            </button>
+        </div>
     </nav>
 </header>
 
@@ -100,7 +99,7 @@ const current = Astro.url.pathname;
 
     .nav {
         position: relative;
-        max-width: calc(1400px - 2 * 3rem); /* alineado con el contenido del hero */
+        max-width: var(--content-max); /* mismo ancho que el contenido del hero y las secciones */
         margin-inline: auto;
         /* logo | links (centro) | redes */
         display: grid;
@@ -109,11 +108,11 @@ const current = Astro.url.pathname;
         gap: 1rem;
         padding: 0.65rem 0.75rem 0.65rem 1.1rem;
         border-radius: 14px;
-        background: rgb(16 18 23 / 0.55);
-        border: 1px solid rgb(255 255 255 / 0.09);
+        background: rgb(var(--glass-rgb) / 0.55);
+        border: 1px solid rgb(var(--fg-rgb) / 0.09);
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.06),
-            0 18px 40px -20px rgb(0 0 0 / 0.8);
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.06),
+            0 18px 40px -20px rgb(0 0 0 / calc(0.8 * var(--shadow-k)));
         backdrop-filter: blur(14px) saturate(140%);
         -webkit-backdrop-filter: blur(14px) saturate(140%);
         pointer-events: auto;
@@ -124,6 +123,14 @@ const current = Astro.url.pathname;
      * Luz roja que gira alrededor del borde:
      * un conic-gradient cuyo ángulo se anima (gracias a @property) y una máscara que deja ver solo 1px de borde.
      * ::before = trazo nítido, ::after = mismo trazo desenfocado como resplandor.
+     *
+     * Cómo funciona la máscara:
+     * - El pseudo-elemento cubre todo el navbar y tiene `padding: 1px`.
+     * - Se aplican dos capas de máscara: una que cubre solo el área de contenido (content-box)
+     *   y otra que cubre todo. `exclude` deja visible solo donde NO se superponen,
+     *   o sea, el anillo de 1px del padding. El degradado solo se ve en ese borde.
+     * - El conic-gradient es casi todo transparente salvo una franja roja: al girar
+     *   el ángulo (--nav-angle), esa franja recorre el borde.
      */
     .nav::before,
     .nav::after {
@@ -225,14 +232,16 @@ const current = Astro.url.pathname;
 
     .nav-link:hover {
         color: var(--font-color);
-        background: rgb(255 255 255 / 0.05);
+        background: rgb(var(--fg-rgb) / 0.05);
     }
 
-    .nav-link[aria-current="page"] {
+    /* .is-active la pone el servidor (página actual) y, en la home, el scroll-spy del script */
+    .nav-link.is-active {
         color: var(--font-color);
     }
 
-    .nav-link[aria-current="page"]::after {
+    /* El punto existe siempre pero oculto: así aparece/desaparece con una transición en vez de saltar */
+    .nav-link::after {
         content: "";
         position: absolute;
         left: 50%;
@@ -241,12 +250,27 @@ const current = Astro.url.pathname;
         height: 4px;
         border-radius: 50%;
         background: var(--primary-color);
-        transform: translateX(-50%);
+        transform: translateX(-50%) scale(0);
+        opacity: 0;
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    .nav-link.is-active::after {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
     }
 
     /* ---------- Redes ---------- */
-    .nav-socials {
+    .nav-actions {
         justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 0.15rem;
+    }
+
+    .nav-socials {
         display: flex;
         align-items: center;
         gap: 0.15rem;
@@ -279,10 +303,78 @@ const current = Astro.url.pathname;
         background: rgb(229 56 59 / 0.08);
     }
 
+    /* Pantallas medianas: links más juntos para dejar lugar a la frase del logo */
+    @media (max-width: 1199px) {
+        .nav-link {
+            padding-inline: 0.55rem;
+        }
+    }
+
+    /* ---------- Botón de tema ---------- */
+    .theme-toggle {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 2.1rem;
+        height: 2.1rem;
+        margin-left: 0.25rem;
+        border-radius: 8px;
+        border: 1px solid rgb(var(--fg-rgb) / 0.1);
+        background: rgb(var(--fg-rgb) / 0.03);
+        color: var(--font-muted-color);
+        cursor: pointer;
+        transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+        color: var(--primary-color);
+        border-color: rgb(229 56 59 / 0.4);
+        background: rgb(229 56 59 / 0.08);
+    }
+
+    .theme-toggle:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 3px;
+    }
+
+    /* Los dos íconos ocupan la misma celda; el que no corresponde gira y se desvanece */
+    .theme-icon {
+        grid-area: 1 / 1;
+        width: 1.1rem;
+        height: 1.1rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition:
+            opacity 0.35s ease,
+            transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+
+    /* Oscuro: se ve el sol (pasar a claro) */
+    .theme-icon--moon {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.5);
+    }
+
+    :global([data-theme="light"]) .theme-icon--sun {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.5);
+    }
+
+    :global([data-theme="light"]) .theme-icon--moon {
+        opacity: 1;
+        transform: none;
+    }
+
     /* En pantallas medianas/chicas se ocultan las redes para dejar lugar a los links */
     @media (max-width: 860px) {
         .nav {
-            grid-template-columns: auto 1fr;
+            grid-template-columns: auto 1fr auto;
         }
 
         .nav-links {
@@ -301,7 +393,25 @@ const current = Astro.url.pathname;
 
     @media (max-width: 640px) {
         .nav {
+            grid-template-columns: 1fr auto auto;
+            gap: 0.45rem;
             padding: 0.55rem 0.55rem 0.55rem 0.95rem;
+        }
+
+        /* Botón de tema a la izquierda de la hamburguesa */
+        .nav-actions {
+            order: 2;
+        }
+
+        .nav-toggle {
+            order: 3;
+        }
+
+        .theme-toggle {
+            width: 2.4rem;
+            height: 2.4rem;
+            margin-left: 0;
+            border-radius: 9px;
         }
 
         .nav-toggle {
@@ -312,8 +422,8 @@ const current = Astro.url.pathname;
             width: 2.4rem;
             height: 2.4rem;
             border-radius: 9px;
-            background: rgb(255 255 255 / 0.04);
-            border: 1px solid rgb(255 255 255 / 0.08);
+            background: rgb(var(--fg-rgb) / 0.04);
+            border: 1px solid rgb(var(--fg-rgb) / 0.08);
             cursor: pointer;
         }
 
@@ -351,11 +461,11 @@ const current = Astro.url.pathname;
             gap: 0.15rem;
             padding: 0.5rem;
             border-radius: 14px;
-            background: rgb(16 18 23 / 0.92);
-            border: 1px solid rgb(255 255 255 / 0.09);
+            background: rgb(var(--glass-rgb) / 0.92);
+            border: 1px solid rgb(var(--fg-rgb) / 0.09);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 24px 50px -20px rgb(0 0 0 / 0.9);
+            box-shadow: 0 24px 50px -20px rgb(0 0 0 / calc(0.9 * var(--shadow-k)));
             opacity: 0;
             visibility: hidden;
             transform: translateY(-6px);
@@ -377,14 +487,23 @@ const current = Astro.url.pathname;
             font-size: 0.95rem;
         }
 
-        .nav-link[aria-current="page"]::after {
+        .nav-link::after {
             left: auto;
             right: 1rem;
             bottom: 50%;
-            transform: translateY(50%);
+            transform: translateY(50%) scale(0);
+        }
+
+        .nav-link.is-active::after {
+            transform: translateY(50%) scale(1);
         }
     }
 
+    /*
+     * Por defecto el navegador no sabe interpolar una variable CSS (la trata como texto y salta de valor).
+     * Al registrarla con @property como <angle>, la animación nav-orbit puede ir de 54deg a 414deg
+     * de forma continua, y eso hace girar el conic-gradient del borde.
+     */
     @property --nav-angle {
         syntax: "<angle>";
         inherits: false;
@@ -406,13 +525,19 @@ const current = Astro.url.pathname;
         .nav::after {
             animation: none;
         }
+
+        .theme-icon {
+            transition: none;
+        }
     }
 </style>
 
 <script>
-    import { gsap } from "gsap";
+    import { gsap } from "@/scripts/gsap";
 
     // ---- Menú mobile ----
+    // El estado abierto/cerrado vive en aria-expanded del botón (lo leen los lectores de pantalla)
+    // y la clase .is-open del panel es la que lo muestra/oculta con CSS.
     const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle");
     const menu = document.querySelector<HTMLElement>("#nav-links");
 
@@ -436,25 +561,217 @@ const current = Astro.url.pathname;
         });
     }
 
+    // ---- Tema claro / oscuro ----
+    // El tema inicial ya lo puso el script inline de BaseLayout (sin destello); acá solo se cambia.
+    const themeBtn = document.querySelector<HTMLButtonElement>(".theme-toggle");
+    const root = document.documentElement;
+
+    const applyTheme = (theme: "light" | "dark", animate: boolean) => {
+        if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            // Clase temporal que funde los colores (ver global.css)
+            root.classList.add("theme-transition");
+            window.setTimeout(() => root.classList.remove("theme-transition"), 400);
+        }
+        root.dataset.theme = theme;
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "light" ? "#f5f4f0" : "#0b0c0f");
+        themeBtn?.setAttribute("aria-label", theme === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    };
+
+    applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
+
+    themeBtn?.addEventListener("click", () => {
+        const next = root.dataset.theme === "light" ? "dark" : "light";
+        localStorage.setItem("theme", next);
+        applyTheme(next, true);
+    });
+
     const text = document.querySelector<HTMLElement>(".nav-logo-text");
     const caret = document.querySelector<HTMLElement>(".nav-caret");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (text && caret && !reduceMotion) {
-        const word = text.textContent ?? "Almar";
-        const state = { n: 0 };
-        const render = () => {
-            text.textContent = word.slice(0, Math.round(state.n));
+    // ---- Smooth scroll a las secciones de la home (/#servicios, /#proyectos…) ----
+    // Solo se intercepta el click si ya estamos en la página del ancla;
+    // desde otra página (ej. /sobre-mi) el navegador navega normal a "/#servicios".
+    document.querySelectorAll<HTMLAnchorElement>(".nav-link[href*='#'], [data-smooth-scroll][href*='#']").forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const url = new URL(link.href);
+            if (url.pathname !== location.pathname) return;
+
+            const target = document.querySelector<HTMLElement>(url.hash);
+            if (!target) return;
+            e.preventDefault();
+
+            /*
+             * Si la sección está pineada por ScrollTrigger, mientras dura el pin queda en position: fixed
+             * y su posición en pantalla no sirve como destino. El .pin-spacer que la envuelve sí queda
+             * en el flujo normal, así que se apunta a ese.
+             */
+            const parent = target.parentElement;
+            const dest = parent?.classList.contains("pin-spacer") ? parent : target;
+
+            history.pushState(null, "", url.hash);
+
+            if (reduceMotion) {
+                gsap.set(window, { scrollTo: { y: dest } });
+                return;
+            }
+
+            const destY = dest.getBoundingClientRect().top + window.scrollY;
+            const distance = destY - window.scrollY;
+            const smoothScroll = (duration: number, autoKill = true) =>
+                gsap.to(window, {
+                    scrollTo: { y: dest, autoKill }, // autoKill: si el usuario scrollea, se cancela
+                    duration,
+                    ease: "power3.inOut",
+                    overwrite: true,
+                });
+
+            /*
+             * Distancias largas (ej. del inicio a Proyectos) atraviesan Servicios, que está pineada y
+             * anima un track horizontal: recorrer miles de píxeles en un segundo se ve como un salto.
+             * En ese caso: fundido corto, salto instantáneo a un tramo antes del destino
+             * y desde ahí un scroll suave y corto, que es lo que el usuario realmente ve.
+             */
+            const runway = window.innerHeight * 0.6;
+            const main = document.querySelector<HTMLElement>("main");
+
+            if (Math.abs(distance) <= window.innerHeight * 1.5 || !main) {
+                smoothScroll(0.9);
+                return;
+            }
+
+            gsap.killTweensOf(window);
+            gsap.timeline()
+                .to(main, { autoAlpha: 0, duration: 0.18, ease: "power1.in" })
+                .add(() => {
+                    window.scrollTo({ top: destY - Math.sign(distance) * runway, behavior: "instant" });
+                    // Sin autoKill: el salto instantáneo de recién lo confundiría con un scroll del usuario
+                    smoothScroll(0.85, false);
+                })
+                .to(main, { autoAlpha: 1, duration: 0.35, ease: "power1.out" }, "+=0.05");
+        });
+    });
+
+    // ---- Scroll-spy: marca en el nav la sección que se está viendo (solo en la página de las anclas) ----
+    // Antes el link activo se decidía al compilar ("/" === "/"), así que en la home "Inicio" quedaba
+    // marcado siempre. Ahora se recalcula con el scroll.
+    const spyLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".nav-link")).flatMap((link) => {
+        const url = new URL(link.href);
+        if (url.pathname !== location.pathname) return [];
+        // "Inicio" (sin hash) corresponde al tope de la página
+        const section = url.hash ? document.querySelector<HTMLElement>(url.hash) : null;
+        if (url.hash && !section) return [];
+        return [{ link, section }];
+    });
+
+    if (spyLinks.length > 1) {
+        // Igual que en el smooth scroll: si la sección está pineada, se mide su .pin-spacer
+        const topOf = (el: HTMLElement) => {
+            const parent = el.parentElement;
+            const box = parent?.classList.contains("pin-spacer") ? parent : el;
+            return box.getBoundingClientRect().top;
         };
 
-        // Teclea el logo al cargar y lo repite cada 20 segundos
-        gsap.timeline({ repeat: -1, repeatDelay: 20, delay: 0.4 })
-            .call(() => caret.classList.add("is-typing"))
-            .to(state, { n: 0, duration: 0.35, ease: "power1.in", onUpdate: render })
-            .to({}, { duration: 0.25 })
-            .to(state, { n: word.length, duration: word.length * 0.11, ease: `steps(${word.length})`, onUpdate: render })
-            .call(() => caret.classList.remove("is-typing"));
+        let active: HTMLAnchorElement | null = null;
+        const setActive = (link: HTMLAnchorElement | null) => {
+            if (link === active) return;
+            spyLinks.forEach(({ link: l }) => {
+                l.classList.toggle("is-active", l === link);
+                if (l === link) l.setAttribute("aria-current", l.hash ? "location" : "page");
+                else l.removeAttribute("aria-current");
+            });
+            active = link;
+        };
 
-        state.n = word.length;
+        const update = () => {
+            // Línea de referencia a un 40% del alto de la pantalla: la última sección que la cruzó es la activa
+            const line = window.innerHeight * 0.4;
+            let current = spyLinks.find(({ section }) => !section)?.link ?? null;
+            for (const { link, section } of spyLinks) {
+                if (section && topOf(section) <= line) current = link;
+            }
+            // Al llegar al final de la página, se marca la última (el footer de contacto puede no alcanzar la línea)
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                current = spyLinks[spyLinks.length - 1].link;
+            }
+            setActive(current);
+        };
+
+        let ticking = false;
+        const onScroll = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                ticking = false;
+                update();
+            });
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+        // Los pin-spacer de ScrollTrigger se crean después de que carga la página
+        window.addEventListener("load", update);
+        update();
+    }
+
+    // ---- Logo que alterna entre "Almar" y una frase, borrándose y tipeándose ----
+    if (text && caret && !reduceMotion) {
+        const logo = text.closest<HTMLElement>(".nav-logo");
+        const navLinks = document.querySelector<HTMLElement>(".nav-links");
+        const navActions = document.querySelector<HTMLElement>(".nav-actions");
+
+        /*
+         * Cada frase queda quieta `hold` segundos una vez escrita completa.
+         * Truco: GSAP no anima texto letra a letra por sí solo, pero sí anima números.
+         * Animamos `state.p` (de 0 a 1, qué parte de la frase se ve) y en cada frame
+         * mostramos las primeras letras de la frase actual con slice().
+         */
+        const brand = text.textContent?.trim() || "Almar";
+        const phrases = [
+            { text: brand, hold: 25 },
+            { text: "Tu negocio, online", hold: 10 },
+        ];
+
+        let current = brand;
+        const state = { p: 1 };
+        const render = () => {
+            text.textContent = current.slice(0, Math.round(state.p * current.length));
+        };
+
+        // ¿Entra la frase sin pisar los links (o los botones de tema y menú en mobile)?
+        const measure = document.createElement("canvas").getContext("2d");
+        const fits = (phrase: string) => {
+            if (!logo || !measure) return true;
+            const style = getComputedStyle(text);
+            measure.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+            const linksInline = navLinks && getComputedStyle(navLinks).position !== "absolute";
+            const limit = (linksInline ? navLinks : navActions)?.getBoundingClientRect().left ?? Infinity;
+            const prompt = logo.querySelector(".nav-prompt")?.getBoundingClientRect().width ?? 0;
+            const needed = prompt + measure.measureText(phrase).width + caret.offsetWidth + 16;
+            return logo.getBoundingClientRect().left + needed <= limit;
+        };
+
+        // Borra lo escrito y tipea `to` (si no entra en pantalla, vuelve a tipear la marca)
+        const swap = (to: string) =>
+            gsap
+                .timeline()
+                .call(() => caret.classList.add("is-typing"))
+                .fromTo(state, { p: 1 }, { p: 0, duration: 0.45, ease: "power1.in", onUpdate: render })
+                .call(() => {
+                    current = to === brand || fits(to) ? to : brand;
+                })
+                .to({}, { duration: 0.25 })
+                .fromTo(state, { p: 0 }, { p: 1, duration: to.length * (to.length > 8 ? 0.065 : 0.11), ease: "none", onUpdate: render })
+                .call(() => caret.classList.remove("is-typing"));
+
+        // Loop infinito: Almar (25 s) → frase (10 s) → Almar…
+        const loop = gsap.timeline({ repeat: -1, paused: true });
+        phrases.forEach((phrase, i) => {
+            loop.to({}, { duration: phrase.hold }).add(swap(phrases[(i + 1) % phrases.length].text));
+        });
+
+        // Al cargar, el logo se borra y se vuelve a tipear una vez; después arranca el loop
+        gsap.timeline({ delay: 0.4, onComplete: () => void loop.play() }).add(swap(brand));
     }
 </script>

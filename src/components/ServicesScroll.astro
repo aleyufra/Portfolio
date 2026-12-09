@@ -1,6 +1,12 @@
 ---
 import AmbientBackground from "./AmbientBackground.astro";
 
+/*
+ * Datos de cada servicio. El `id` cumple tres funciones:
+ * - elige qué mockup se dibuja dentro de la ventana (service.id === "landing" && ...),
+ * - va en data-service del <article>, que el script lee para sumar animaciones propias de cada mockup,
+ * - arma clases e ids únicos (window--<id>, service-<id>).
+ */
 const services = [
     {
         id: "landing",
@@ -26,15 +32,30 @@ const services = [
         id: "catalog",
         number: "03",
         title: "Catálogo Online Autogestionable",
-        tagline: "Tus productos, siempre actualizados",
+        tagline: "La forma más económica de vender online",
         description:
-            "Cargá, editá y organizá tus productos vos mismo desde un panel simple. Sin depender de nadie para cambiar un precio.",
-        features: ["Panel de administración propio", "Productos con foto, precio y detalles", "Pedidos directo a WhatsApp"],
+            "Mostrá tus productos con foto y precio, y recibí los pedidos por WhatsApp. Lo actualizás vos desde un panel simple, sin pagos online ni envíos integrados: ideal para arrancar sin la inversión de una tienda completa.",
+        features: ["Más económico que una tienda online", "Lo editás vos desde un panel simple", "Pedidos y cobros coordinados por WhatsApp"],
         url: "tutienda.com/catalogo",
     },
     {
-        id: "whatsapp",
+        id: "store",
         number: "04",
+        title: "Tiendas Online",
+        tagline: "Vendé las 24 horas",
+        description:
+            "Tu propia tienda con carrito y pagos online: el cliente elige, paga y vos solo preparás el envío. Sin depender de un marketplace.",
+        features: [
+            "Pagos con tarjeta y transferencia por Mercado Pago",
+            "Envíos con costo calculado al instante",
+            "Panel de gestión: pedidos, stock y alertas de poco stock",
+            "Métricas e informes: productos más vendidos, ganancias y ventas por período",
+        ],
+        url: "tutienda.com.ar",
+    },
+    {
+        id: "whatsapp",
+        number: "05",
         title: "Bot de WhatsApp",
         tagline: "Atención 24/7, sin esfuerzo",
         description:
@@ -44,7 +65,8 @@ const services = [
     },
 ];
 
-// Íconos de línea (viewBox 24×24) para las cards del catálogo
+// Íconos de línea (viewBox 24×24) para las cards del catálogo.
+// Se guardan como texto SVG y se insertan con set:html (Astro no escapa ese contenido).
 const productIcons: Record<string, string> = {
     shirt: '<path d="M15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0"/>',
     sneaker:
@@ -57,12 +79,12 @@ const productIcons: Record<string, string> = {
 };
 
 const products = [
-    { name: "Remera básica", price: "$ 9.900", tone: "#f8ddd4", icon: "shirt" },
-    { name: "Zapatillas", price: "$ 64.500", tone: "#dde6f4", icon: "sneaker" },
-    { name: "Pelota N°5", price: "$ 18.200", tone: "#e1efdc", icon: "ball" },
-    { name: "Gorra", price: "$ 7.200", tone: "#f6ecce", icon: "cap" },
-    { name: "Mochila", price: "$ 31.000", tone: "#ebe0f5", icon: "backpack" },
-    { name: "Reloj", price: "$ 45.900", tone: "#f5dbe2", icon: "watch" },
+    { name: "Remera básica", price: "$ 9.900", icon: "shirt" },
+    { name: "Zapatillas", price: "$ 64.500", icon: "sneaker" },
+    { name: "Pelota N°5", price: "$ 18.200", icon: "ball" },
+    { name: "Gorra", price: "$ 7.200", icon: "cap" },
+    { name: "Mochila", price: "$ 31.000", icon: "backpack" },
+    { name: "Reloj", price: "$ 45.900", icon: "watch" },
 ];
 ---
 
@@ -87,7 +109,7 @@ const products = [
                     <span class="iv-glyph">&lt;/&gt;</span>
                 </div>
 
-                <div class="iv-terminal">
+                <div class="iv-terminal force-dark">
                     <div class="iv-term-bar">
                         <span></span><span></span><span></span>
                         <b>almar.dev — terminal</b>
@@ -100,7 +122,7 @@ const products = [
                         <p class="iv-line iv-line--bad">✗ nadie te encuentra en Google</p>
                         <p class="iv-line iv-line--bad">✗ precios desactualizados</p>
                         <p class="iv-line">
-                            <span class="iv-ps">›</span> lo resolvemos a medida<span class="iv-cursor"></span>
+                            <span class="iv-ps">›</span> lo resuelvo a medida<span class="iv-cursor"></span>
                         </p>
                     </div>
                 </div>
@@ -130,7 +152,7 @@ const products = [
                         </ul>
                     </div>
 
-                    <div class="window-wrap" aria-hidden="true">
+                    <div class="window-wrap force-dark" aria-hidden="true">
                         <div class={`window window--${service.id}`}>
                             <div class="window-bar">
                                 <span class="dot dot--red" />
@@ -178,10 +200,10 @@ const products = [
                                             <span class="vsl-proof">★★★★★ 4,9 · +2.300 negocios</span>
                                         </div>
 
-                                        <div class="vsl-benefits">
-                                            <span class="vsl-benefit mk-item">Pensado para vender</span>
-                                            <span class="vsl-benefit mk-item">Optimizado</span>
-                                            <span class="vsl-benefit mk-item">Adaptado a celulares</span>
+                                        <div class="mk-benefits">
+                                            <span class="mk-benefit mk-item">Pensado para vender</span>
+                                            <span class="mk-benefit mk-item">Optimizado</span>
+                                            <span class="mk-benefit mk-item">Adaptado a celulares</span>
                                         </div>
                                     </div>
                                 )}
@@ -261,10 +283,11 @@ const products = [
                                         <div class="mk-cat-grid">
                                             {products.map((product, i) => (
                                                 <div class="mk-product mk-item">
-                                                    <span class="mk-product-img" style={`--tone: ${product.tone}`}>
+                                                    <span class="mk-product-img">
                                                         <svg viewBox="0 0 24 24" set:html={productIcons[product.icon]} />
                                                     </span>
                                                     <span class="mk-product-name">{product.name}</span>
+                                                    {/* Solo el primer producto lleva .js-price: es el que el script "edita" desde el panel admin */}
                                                     <span class={`mk-product-price ${i === 0 ? "js-price" : ""}`}>
                                                         {product.price}
                                                     </span>
@@ -286,6 +309,94 @@ const products = [
                                                 Publicado <b class="mk-toggle" />
                                             </span>
                                             <span class="mk-admin-save">Publicar</span>
+                                        </div>
+
+                                        <div class="mk-benefits">
+                                            <span class="mk-benefit mk-item">Más económico</span>
+                                            <span class="mk-benefit mk-item">Lo editás vos</span>
+                                            <span class="mk-benefit mk-item">Pedidos por WhatsApp</span>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {service.id === "store" && (
+                                    <div class="mk-store">
+                                        <div class="mk-store-nav mk-item">
+                                            <span class="mk-store-logo">
+                                                tu<b>tienda</b>
+                                            </span>
+                                            <span class="mk-store-links">
+                                                <span>Hombre</span>
+                                                <span>Mujer</span>
+                                                <span>Ofertas</span>
+                                            </span>
+                                            <span class="mk-cart">
+                                                🛒<span class="mk-cart-badge js-store-badge">1</span>
+                                            </span>
+                                        </div>
+
+                                        <div class="mk-store-product">
+                                            <div class="mk-store-gallery mk-item">
+                                                <span class="mk-store-sale">-20%</span>
+                                                <span class="mk-store-img">
+                                                    <svg viewBox="0 0 24 24" set:html={productIcons.sneaker} />
+                                                </span>
+                                                <span class="mk-store-thumbs">
+                                                    <i class="is-active" /><i /><i />
+                                                </span>
+                                            </div>
+
+                                            <div class="mk-store-info">
+                                                <span class="mk-store-name mk-item">Zapatillas Urban Pro</span>
+                                                <span class="mk-store-stars mk-item">★★★★★ <small>(128)</small></span>
+                                                <span class="mk-store-price mk-item">
+                                                    <s>$ 80.600</s> <b>$ 64.500</b>
+                                                </span>
+                                                <span class="mk-store-dues mk-item">6 cuotas sin interés</span>
+                                                <span class="mk-store-sizes mk-item">
+                                                    <i>39</i><i>40</i><i class="is-active">41</i><i>42</i>
+                                                </span>
+                                                <span class="mk-store-add mk-item">Agregar al carrito</span>
+                                                <span class="mk-store-ship mk-item">🚚 Envío gratis a todo el país</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="mk-store-related">
+                                            <span class="mk-store-related-title mk-item">También te puede gustar</span>
+                                            <div class="mk-store-related-grid">
+                                                {products.slice(2, 6).map((product) => (
+                                                    <div class="mk-product mk-item">
+                                                        <span class="mk-product-img">
+                                                            <svg viewBox="0 0 24 24" set:html={productIcons[product.icon]} />
+                                                        </span>
+                                                        <span class="mk-product-name">{product.name}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div class="mk-checkout">
+                                            <span class="mk-checkout-title">Tu compra</span>
+                                            <span class="mk-checkout-row">
+                                                Zapatillas · 41 <b>$ 64.500</b>
+                                            </span>
+                                            <span class="mk-checkout-row">
+                                                Envío <b class="mk-free">Gratis</b>
+                                            </span>
+                                            <span class="mk-checkout-pay">
+                                                <i>💳 Tarjeta</i><i>🏦 Transf.</i><i>▦ QR</i>
+                                            </span>
+                                            <span class="mk-checkout-btn">Pagar $ 64.500</span>
+                                        </div>
+
+                                        <span class="mk-toast">
+                                            <b>✓</b> Pago aprobado · Pedido #1024
+                                        </span>
+
+                                        <div class="mk-benefits">
+                                            <span class="mk-benefit mk-item">Cobrás online</span>
+                                            <span class="mk-benefit mk-item">Envíos integrados</span>
+                                            <span class="mk-benefit mk-item">Stock al día</span>
                                         </div>
                                     </div>
                                 )}
@@ -340,9 +451,11 @@ const products = [
         --paper: #fffef3;
 
         position: relative;
+        /* Full-bleed: ocupa todo el ancho de la ventana aunque <main> tenga ancho máximo (ver Hero) */
         width: 100vw;
         margin-left: calc(50% - 50vw);
         overflow: hidden;
+        /* Crea un contexto de apilamiento propio: el fondo ambiental (z-index: -1) queda detrás del contenido de la sección, no detrás de la página */
         isolation: isolate;
     }
 
@@ -360,7 +473,13 @@ const products = [
         display: none;
     }
 
-    /* ---------- Desktop: track horizontal ---------- */
+    /*
+     * ---------- Desktop: track horizontal ----------
+     * La sección mide un alto de pantalla y recorta lo que sobra (overflow: hidden).
+     * Adentro, .services-track pone todos los paneles en fila, cada uno de 100vw de ancho.
+     * El "scroll horizontal" no es scroll real: el script fija la sección en pantalla (pin)
+     * y mueve el track hacia la izquierda con transform a medida que el usuario scrollea hacia abajo.
+     */
     @media (min-width: 768px) {
         .services {
             height: 100svh;
@@ -495,7 +614,7 @@ const products = [
     .iv-orbit {
         position: absolute;
         border-radius: 50%;
-        border: 1px dashed rgb(255 255 255 / 0.12);
+        border: 1px dashed rgb(var(--fg-rgb) / 0.12);
         animation: orbit 48s linear infinite;
     }
 
@@ -528,8 +647,8 @@ const products = [
         right: -3px;
         width: 6px;
         height: 6px;
-        background: #fff;
-        box-shadow: 0 0 10px rgb(255 255 255 / 0.6);
+        background: rgb(var(--fg-rgb));
+        box-shadow: 0 0 10px rgb(var(--fg-rgb) / 0.6);
     }
 
     @keyframes orbit {
@@ -545,6 +664,7 @@ const products = [
         place-items: center;
     }
 
+    /* Texto con degradado: el fondo se recorta a la forma de las letras (background-clip: text) y el color se hace transparente para que se vea */
     .iv-glyph {
         font-size: clamp(6rem, 13vw, 12rem);
         font-weight: 800;
@@ -564,11 +684,11 @@ const products = [
         width: 70%;
         border-radius: 12px;
         overflow: hidden;
-        background: rgb(16 18 23 / 0.78);
-        border: 1px solid rgb(255 255 255 / 0.1);
+        background: rgb(var(--glass-rgb) / 0.78);
+        border: 1px solid rgb(var(--fg-rgb) / 0.1);
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.05),
-            0 30px 60px -20px rgb(0 0 0 / 0.9);
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.05),
+            0 30px 60px -20px rgb(0 0 0 / calc(0.9 * var(--shadow-k)));
         backdrop-filter: blur(12px);
     }
 
@@ -577,14 +697,14 @@ const products = [
         align-items: center;
         gap: 0.35rem;
         padding: 0.55rem 0.8rem;
-        border-bottom: 1px solid rgb(255 255 255 / 0.07);
+        border-bottom: 1px solid rgb(var(--fg-rgb) / 0.07);
     }
 
     .iv-term-bar span {
         width: 0.55rem;
         height: 0.55rem;
         border-radius: 50%;
-        background: rgb(255 255 255 / 0.16);
+        background: rgb(var(--fg-rgb) / 0.16);
     }
 
     .iv-term-bar span:first-child {
@@ -643,8 +763,8 @@ const products = [
         position: absolute;
         padding: 0.3rem 0.6rem;
         border-radius: 8px;
-        border: 1px solid rgb(255 255 255 / 0.1);
-        background: rgb(255 255 255 / 0.03);
+        border: 1px solid rgb(var(--fg-rgb) / 0.1);
+        background: rgb(var(--fg-rgb) / 0.03);
         font-family: var(--font-family-mono);
         font-size: 0.8rem;
         color: var(--muted);
@@ -702,7 +822,7 @@ const products = [
     .service-description {
         font-size: clamp(1.08rem, 1.25vw, 1.2rem);
         line-height: 1.65;
-        color: #c9cbd1;
+        color: var(--font-soft-color);
         max-width: 36rem;
         margin-bottom: 1.5rem;
     }
@@ -716,7 +836,7 @@ const products = [
         position: relative;
         padding-left: 1.7rem;
         font-size: clamp(1.05rem, 1.2vw, 1.15rem);
-        color: #f3f3f1;
+        color: var(--ink);
     }
 
     .service-features li::before {
@@ -732,6 +852,7 @@ const products = [
     }
 
     /* ---------- Ventana de navegador (CSS) ---------- */
+    /* perspective en el padre permite que la rotación en X de la ventana (al entrar) se vea en 3D, como si se "levantara" */
     .window-wrap {
         perspective: 1200px;
     }
@@ -744,10 +865,10 @@ const products = [
         background: #fff;
         border-radius: 14px;
         overflow: hidden;
-        border: 1px solid rgb(255 255 255 / 0.14);
+        border: 1px solid rgb(var(--fg-rgb) / 0.14);
         box-shadow:
-            0 0 0 1px rgb(0 0 0 / 0.4),
-            0 30px 70px -20px rgb(0 0 0 / 0.9),
+            0 0 0 1px rgb(0 0 0 / calc(0.4 * var(--shadow-k))),
+            0 30px 70px -20px rgb(0 0 0 / calc(0.9 * var(--shadow-k))),
             0 0 70px -20px rgb(229 56 59 / 0.3);
         aspect-ratio: 16 / 11;
         display: flex;
@@ -820,7 +941,7 @@ const products = [
         width: 60%;
     }
     .mk-bar--light {
-        background: rgb(255 255 255 / 0.45);
+        background: rgb(var(--fg-rgb) / 0.45);
     }
 
     /* ---------- Mockup: Landing (VSL) — grafito + rojo, a tono con el portfolio ---------- */
@@ -829,6 +950,11 @@ const products = [
         --vsl-text: #f5f5f4;
         --vsl-muted: #a1a1aa;
         --vsl-accent: #e5383b;
+
+        /* Etiquetas de beneficios sobre fondo oscuro */
+        --benefit-text: var(--vsl-text);
+        --benefit-accent: var(--vsl-accent);
+        --benefit-shine: rgb(var(--fg-rgb) / 0.22);
 
         height: 100%;
         display: flex;
@@ -906,10 +1032,10 @@ const products = [
         background:
             radial-gradient(circle at 72% 28%, rgb(229 56 59 / 0.22), transparent 55%),
             linear-gradient(135deg, #3a3b41 0%, #18191c 100%);
-        border: 1px solid rgb(255 255 255 / 0.12);
+        border: 1px solid rgb(var(--fg-rgb) / 0.12);
         box-shadow:
             0 0 0 4px rgb(229 56 59 / 0.1),
-            0 18px 36px -16px rgb(0 0 0 / 0.8);
+            0 18px 36px -16px rgb(0 0 0 / calc(0.8 * var(--shadow-k)));
     }
 
     .vsl-sound {
@@ -970,7 +1096,7 @@ const products = [
         background: var(--vsl-accent);
         box-shadow:
             0 0 0 0.45em rgb(229 56 59 / 0.25),
-            0 10px 24px -8px rgb(0 0 0 / 0.6);
+            0 10px 24px -8px rgb(0 0 0 / calc(0.6 * var(--shadow-k)));
     }
 
     .vsl-play-icon {
@@ -992,14 +1118,14 @@ const products = [
         align-items: center;
         gap: 0.6em;
         padding: 0.8em 0.7em 0.5em;
-        background: linear-gradient(0deg, rgb(0 0 0 / 0.65), transparent);
+        background: linear-gradient(0deg, rgb(0 0 0 / calc(0.65 * var(--shadow-k))), transparent);
     }
 
     .vsl-progress {
         flex: 1;
         height: 0.25em;
         border-radius: 99px;
-        background: rgb(255 255 255 / 0.25);
+        background: rgb(var(--fg-rgb) / 0.25);
         overflow: hidden;
     }
 
@@ -1015,7 +1141,7 @@ const products = [
     .vsl-time {
         font-size: 0.65em;
         font-variant-numeric: tabular-nums;
-        color: rgb(255 255 255 / 0.85);
+        color: rgb(var(--fg-rgb) / 0.85);
     }
 
     .vsl-cta-wrap {
@@ -1038,18 +1164,26 @@ const products = [
         color: var(--vsl-muted);
     }
 
-    /* Etiquetas destacadas: check rojo + borde con brillo + destello que las recorre */
-    .vsl-benefits {
-        margin-top: auto;
+    /*
+     * ---------- Etiquetas de beneficios (compartidas: Landing y Catálogo) ----------
+     * Fila de 3 etiquetas al pie del mockup: check rojo + borde con brillo + destello que las recorre.
+     * Los colores salen de variables para que funcionen sobre fondo oscuro (Landing) y claro (Catálogo):
+     *   --benefit-text   color del texto
+     *   --benefit-accent color del círculo del check
+     *   --benefit-shine  color del destello
+     * Cada mockup define sus valores en su propio contenedor (.vsl, .mk-cat).
+     */
+    .mk-benefits {
+        margin-top: auto; /* dentro de un contenedor flex en columna, la empuja al fondo */
         width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 0.6em;
     }
 
-    .vsl-benefit {
+    .mk-benefit {
         position: relative;
-        overflow: hidden;
+        overflow: hidden; /* recorta el destello (::after) al borde de la etiqueta */
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1059,15 +1193,16 @@ const products = [
         background: linear-gradient(180deg, rgb(229 56 59 / 0.16), rgb(229 56 59 / 0.06));
         border: 1px solid rgb(229 56 59 / 0.45);
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.08),
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.08),
             0 0 16px -6px rgb(229 56 59 / 0.6);
-        color: var(--vsl-text);
+        color: var(--benefit-text);
         font-size: 0.85em;
         font-weight: 700;
         white-space: nowrap;
     }
 
-    .vsl-benefit::before {
+    /* Ícono de check: un círculo rojo con un SVG embebido como data-URI (así no hace falta markup extra) */
+    .mk-benefit::before {
         content: "";
         flex: none;
         width: 1.1em;
@@ -1076,31 +1211,34 @@ const products = [
         background:
             url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
                 center / 65% no-repeat,
-            var(--vsl-accent);
+            var(--benefit-accent);
         box-shadow: 0 0 10px rgb(229 56 59 / 0.7);
     }
 
-    .vsl-benefit::after {
+    /* Destello: una franja inclinada que arranca fuera de la etiqueta (left: -60%) y la cruza hasta salir por la derecha */
+    .mk-benefit::after {
         content: "";
         position: absolute;
         top: 0;
         bottom: 0;
         left: -60%;
         width: 50%;
-        background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.22), transparent);
+        background: linear-gradient(100deg, transparent, var(--benefit-shine), transparent);
         transform: skewX(-20deg);
-        animation: vsl-shine 4s ease-in-out infinite;
+        animation: benefit-shine 4s ease-in-out infinite;
     }
 
-    .vsl-benefit:nth-child(2)::after {
+    /* Se desfasa cada etiqueta para que el destello "viaje" de izquierda a derecha por la fila */
+    .mk-benefit:nth-child(2)::after {
         animation-delay: 0.35s;
     }
 
-    .vsl-benefit:nth-child(3)::after {
+    .mk-benefit:nth-child(3)::after {
         animation-delay: 0.7s;
     }
 
-    @keyframes vsl-shine {
+    /* El 0–55% es una pausa (queda quieto afuera); el cruce ocurre entre 55% y 85% de los 4s */
+    @keyframes benefit-shine {
         0%,
         55% {
             left: -60%;
@@ -1112,7 +1250,7 @@ const products = [
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .vsl-benefit::after {
+        .mk-benefit::after {
             animation: none;
             display: none;
         }
@@ -1240,7 +1378,7 @@ const products = [
         bottom: 0;
         border-radius: 3px 3px 0 0;
         background-color: #33598a;
-        background-image: radial-gradient(rgb(255 255 255 / 0.55) 1.1px, transparent 1.5px);
+        background-image: radial-gradient(rgb(var(--fg-rgb) / 0.55) 1.1px, transparent 1.5px);
         background-size: 0.75em 0.85em;
         background-position: 0.2em 0.35em;
     }
@@ -1340,16 +1478,24 @@ const products = [
         width: 4em;
         height: 0.4em;
         border-radius: 99px;
-        background: rgb(255 255 255 / 0.3);
+        background: rgb(var(--fg-rgb) / 0.3);
     }
 
     .mk-inst-footer span:first-child {
         width: 5.5em;
-        background: rgb(255 255 255 / 0.6);
+        background: rgb(var(--fg-rgb) / 0.6);
     }
 
     /* ---------- Mockup: Catálogo ---------- */
     .mk-cat {
+        /* Fondo neutro único para todas las fotos de producto (y la miniatura del panel admin) */
+        --product-img-bg: #efefef;
+
+        /* Etiquetas de beneficios sobre fondo claro: texto oscuro y destello rojizo para que se note */
+        --benefit-text: var(--ink);
+        --benefit-accent: var(--accent);
+        --benefit-shine: rgb(229 56 59 / 0.18);
+
         height: 100%;
         position: relative;
         display: flex;
@@ -1417,7 +1563,7 @@ const products = [
         place-items: center;
         aspect-ratio: 4 / 3;
         border-radius: 7px;
-        background: var(--tone);
+        background: var(--product-img-bg);
     }
 
     .mk-product-img svg,
@@ -1485,7 +1631,7 @@ const products = [
         width: 2.4em;
         height: 2em;
         border-radius: 5px;
-        background: #f8ddd4;
+        background: var(--product-img-bg);
     }
 
     .mk-admin-thumb svg {
@@ -1518,6 +1664,320 @@ const products = [
         background: var(--accent);
         color: #fff;
         font-weight: 700;
+    }
+
+    /* ---------- Mockup: Tienda online ---------- */
+    .mk-store {
+        --product-img-bg: #efefef;
+        --benefit-text: var(--ink);
+        --benefit-accent: var(--accent);
+        --benefit-shine: rgb(229 56 59 / 0.18);
+
+        height: 100%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+        padding: 1em 1.3em;
+        background: #fbfaf7;
+    }
+
+    .mk-store-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.4em;
+        padding-bottom: 0.7em;
+        border-bottom: 1px solid #efeadf;
+    }
+
+    .mk-store-logo {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .mk-store-logo b {
+        color: var(--accent);
+    }
+
+    .mk-store-links {
+        flex: 1;
+        display: flex;
+        gap: 1.1em;
+        font-size: 0.85em;
+        color: #8a8577;
+    }
+
+    .mk-store-product {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.2em;
+        padding-right: 30%;
+    }
+
+    .mk-store-related {
+        display: grid;
+        gap: 0.5em;
+    }
+
+    .mk-store-related-title {
+        font-size: 0.8em;
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+    .mk-store-related-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.7em;
+    }
+
+    .mk-store-related .mk-product-img {
+        aspect-ratio: 16 / 9;
+    }
+
+    .mk-store-related .mk-product-img svg {
+        width: 28%;
+    }
+
+    .mk-store-gallery {
+        position: relative;
+        display: grid;
+        align-content: start;
+        gap: 0.5em;
+    }
+
+    .mk-store-img {
+        aspect-ratio: 4 / 3;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--product-img-bg);
+    }
+
+    .mk-store-img svg {
+        width: 55%;
+        height: auto;
+        fill: none;
+        stroke: var(--ink);
+        stroke-opacity: 0.75;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .mk-store-sale {
+        position: absolute;
+        top: 0.5em;
+        left: 0.5em;
+        z-index: 1;
+        padding: 0.15em 0.5em;
+        border-radius: 99px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.75em;
+        font-weight: 700;
+    }
+
+    .mk-store-thumbs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4em;
+    }
+
+    .mk-store-thumbs i {
+        height: 1.8em;
+        border-radius: 5px;
+        background: var(--product-img-bg);
+        border: 1px solid transparent;
+    }
+
+    .mk-store-thumbs i.is-active {
+        border-color: var(--accent);
+    }
+
+    .mk-store-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45em;
+    }
+
+    .mk-store-name {
+        font-weight: 700;
+        font-size: 1.05em;
+        color: var(--ink);
+        line-height: 1.2;
+    }
+
+    .mk-store-stars {
+        color: #f5a623;
+        font-size: 0.8em;
+    }
+
+    .mk-store-stars small {
+        color: #9a9486;
+    }
+
+    .mk-store-price s {
+        color: #9a9486;
+        font-size: 0.8em;
+    }
+
+    .mk-store-price b {
+        color: var(--ink);
+        font-size: 1.2em;
+    }
+
+    .mk-store-dues {
+        color: #1e9e4a;
+        font-size: 0.8em;
+        font-weight: 600;
+    }
+
+    .mk-store-sizes {
+        display: flex;
+        gap: 0.35em;
+    }
+
+    .mk-store-sizes i {
+        font-style: normal;
+        font-size: 0.75em;
+        padding: 0.25em 0.5em;
+        border-radius: 5px;
+        border: 1px solid #e3ddcf;
+        color: var(--ink);
+        background: #fff;
+    }
+
+    .mk-store-sizes i.is-active {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+    }
+
+    .mk-store-add {
+        align-self: stretch;
+        text-align: center;
+        padding: 0.5em;
+        border-radius: 7px;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85em;
+    }
+
+    .mk-store-ship {
+        font-size: 0.75em;
+        color: #6b665b;
+    }
+
+    /* Resumen de compra: misma ubicación que el panel admin del catálogo */
+    .mk-checkout {
+        position: absolute;
+        top: 3.6em;
+        right: 1.3em;
+        width: 27%;
+        display: grid;
+        gap: 0.65em;
+        padding: 0.9em;
+        border-radius: 12px;
+        background: #fff;
+        border: 1px solid #ebe6da;
+        box-shadow: 0 16px 30px -12px rgb(40 30 20 / 0.28);
+    }
+
+    .mk-checkout-title {
+        font-weight: 700;
+        color: var(--ink);
+        padding-bottom: 0.5em;
+        border-bottom: 1px solid #efeadf;
+    }
+
+    .mk-checkout-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5em;
+        font-size: 0.8em;
+        color: #7a6f6a;
+    }
+
+    .mk-checkout-row b {
+        color: var(--ink);
+    }
+
+    .mk-checkout-row .mk-free {
+        color: #1e9e4a;
+    }
+
+    .mk-checkout-pay {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.3em;
+    }
+
+    .mk-checkout-pay i {
+        font-style: normal;
+        font-size: 0.62em;
+        text-align: center;
+        padding: 0.4em 0.1em;
+        border-radius: 5px;
+        border: 1px solid #e3ddcf;
+        color: var(--ink);
+        white-space: nowrap;
+    }
+
+    .mk-checkout-pay i:first-child {
+        border-color: var(--accent);
+        background: rgb(229 56 59 / 0.06);
+    }
+
+    .mk-checkout-btn {
+        text-align: center;
+        padding: 0.45em;
+        border-radius: 7px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85em;
+    }
+
+    /* Aviso de pago aprobado: arranca oculto y lo muestra el script */
+    .mk-toast {
+        position: absolute;
+        left: 50%;
+        bottom: 4.2em;
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        padding: 0.55em 1em;
+        border-radius: 99px;
+        background: #15161a;
+        color: #fff;
+        font-size: 0.85em;
+        font-weight: 600;
+        white-space: nowrap;
+        box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.45);
+        transform: translateX(-50%);
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .mk-toast b {
+        display: grid;
+        place-items: center;
+        width: 1.4em;
+        height: 1.4em;
+        border-radius: 50%;
+        background: #28c840;
+        color: #fff;
+        font-size: 0.8em;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .mk-toast {
+            opacity: 1;
+            visibility: visible;
+        }
     }
 
     /* ---------- Mockup: WhatsApp ---------- */
@@ -1565,7 +2025,7 @@ const products = [
         flex-direction: column;
         gap: 0.55em;
         padding: 1em 1.2em;
-        background-image: radial-gradient(rgb(0 0 0 / 0.04) 1px, transparent 1px);
+        background-image: radial-gradient(rgb(0 0 0 / calc(0.04 * var(--shadow-k))) 1px, transparent 1px);
         background-size: 14px 14px;
     }
 
@@ -1575,7 +2035,7 @@ const products = [
         border-radius: 10px;
         color: #111b21;
         line-height: 1.35;
-        box-shadow: 0 1px 1px rgb(0 0 0 / 0.08);
+        box-shadow: 0 1px 1px rgb(0 0 0 / calc(0.08 * var(--shadow-k)));
     }
 
     .bubble--in {
@@ -1658,11 +2118,23 @@ const products = [
         const services = gsap.utils.toArray<HTMLElement>(".service", section);
         const progressBar = section.querySelector<HTMLElement>(".services-progress-bar");
 
-        /** Construye la animación de entrada de un servicio (copy + ventana + extras por tipo). */
+        /**
+         * Construye la animación de entrada de un servicio (copy + ventana + extras por tipo).
+         * Devuelve el timeline sin reproducirlo: quien lo llama decide cuándo arranca (con ScrollTrigger).
+         *
+         * Posiciones dentro del timeline (último argumento de cada paso):
+         * - un número (0.1, 0.45…) → segundo exacto en que empieza.
+         * - "<0.1"  → 0.1s después de que empezó el paso anterior.
+         * - "<"     → al mismo tiempo que el paso anterior.
+         * - "+=0.3" → 0.3s después de que terminó todo lo anterior.
+         * Sin argumento, el paso empieza cuando termina el anterior.
+         */
         function buildServiceTimeline(service: HTMLElement) {
             const q = gsap.utils.selector(service);
             const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
+            // Parte común a todos: número, textos, la ventana (entra con giro 3D) y los .mk-item del mockup
+            // (cualquier elemento del mockup con esa clase aparece en cascada, incluidas las etiquetas de beneficios).
             tl.from(q(".service-number"), { xPercent: -30, autoAlpha: 0, duration: 0.8 })
                 .from(
                     q(".service-tagline, .service-title, .service-description, .service-features li"),
@@ -1676,6 +2148,7 @@ const products = [
                 )
                 .from(q(".mk-item"), { y: 16, autoAlpha: 0, duration: 0.45, stagger: 0.06 }, 0.45);
 
+            // Extras propios de cada mockup, según el data-service del <article>
             switch (service.dataset.service) {
                 case "landing":
                     // El presentador aparece, el botón de play "late" y el video empieza a avanzar
@@ -1692,6 +2165,9 @@ const products = [
                     break;
 
                 case "institutional":
+                    // Contadores: cada número sube desde 0 hasta el valor escrito en el HTML.
+                    // GSAP anima la propiedad textContent como un número y snap la redondea a enteros
+                    // (sin snap mostraría decimales: 12.374...).
                     q(".mk-stat strong").forEach((el: Element) => {
                         tl.from(
                             el,
@@ -1707,6 +2183,10 @@ const products = [
                     break;
 
                 case "catalog":
+                    // Pequeña "historia": aparece el panel admin → se tipea el precio nuevo (TextPlugin)
+                    // → se presiona "Publicar" → el precio cambia en la card con un destello verde
+                    // → aparece el badge del carrito.
+                    // Las clases js-* marcan elementos que solo existen para que el script los encuentre (no tienen estilos).
                     tl.from(q(".mk-admin"), { x: 40, autoAlpha: 0, duration: 0.6, ease: "back.out(1.6)" }, 0.9)
                         .to(q(".js-admin-price"), { text: "$ 8.500", duration: 0.4, ease: "none" }, "+=0.3")
                         .to(q(".mk-admin-save"), { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 })
@@ -1720,7 +2200,24 @@ const products = [
                         .from(q(".mk-cart-badge"), { scale: 0, duration: 0.4, ease: "back.out(3)" }, "<");
                     break;
 
+                case "store":
+                    // "Historia" de una compra: se elige talle → se agrega al carrito (badge) → aparece el resumen
+                    // → se presiona "Pagar" → aviso de pago aprobado.
+                    tl.from(q(".mk-store-sizes .is-active"), { scale: 0.6, duration: 0.35, ease: "back.out(3)" }, 1.1)
+                        .to(q(".mk-store-add"), { scale: 0.94, duration: 0.12, yoyo: true, repeat: 1 }, "+=0.15")
+                        .from(q(".js-store-badge"), { scale: 0, duration: 0.4, ease: "back.out(3)" })
+                        .from(q(".mk-checkout"), { x: 40, autoAlpha: 0, duration: 0.6, ease: "back.out(1.6)" }, "<0.1")
+                        .to(q(".mk-checkout-btn"), { scale: 0.92, duration: 0.12, yoyo: true, repeat: 1 }, "+=0.4")
+                        .fromTo(
+                            q(".mk-toast"),
+                            { y: 16, autoAlpha: 0 },
+                            { y: 0, autoAlpha: 1, duration: 0.45, ease: "back.out(2)" },
+                            "+=0.1",
+                        );
+                    break;
+
                 case "whatsapp":
+                    // Las burbujas del chat aparecen una tras otra (stagger 0.45s), como una conversación en vivo
                     tl.from(
                         q(".bubble"),
                         { y: 14, scale: 0.85, autoAlpha: 0, duration: 0.35, stagger: 0.45, ease: "back.out(1.7)" },
@@ -1732,6 +2229,8 @@ const products = [
             return tl;
         }
 
+        // matchMedia: arma una versión distinta según el tamaño de pantalla y la preferencia de movimiento.
+        // Al cambiar de condición (ej. al rotar o achicar la ventana), GSAP revierte todo y vuelve a ejecutar.
         const mm = gsap.matchMedia();
 
         mm.add(
@@ -1768,7 +2267,17 @@ const products = [
                     // Velocidad del scroll horizontal: 1 = 1px vertical por 1px horizontal; más alto = más rápido.
                     const SCROLL_SPEED = 2.2;
 
-                    // Scroll horizontal "falso": se pinea la sección y se mueve el track (hijo) en X.
+                    /*
+                     * Scroll horizontal "falso": se pinea la sección y se mueve el track (hijo) en X.
+                     * - pin: true → la sección queda fija en pantalla mientras dura el recorrido
+                     *   (ScrollTrigger agrega el espacio de scroll necesario debajo).
+                     * - end → cuántos px de scroll vertical dura el pin; al dividir por SCROLL_SPEED
+                     *   el recorrido se hace con menos scroll (más rápido).
+                     * - scrub: 0.6 → el track sigue al scroll con 0.6s de suavizado.
+                     * - x y end son funciones e invalidateOnRefresh: true → se recalculan al redimensionar.
+                     * - snap → al soltar, se acomoda en el panel más cercano (1 / (paneles - 1) = un panel).
+                     * - onUpdate → la barra de progreso inferior escala de 0 a 1 según el avance.
+                     */
                     const scrollTween = gsap.to(track, {
                         x: () => -distance(),
                         ease: "none", // obligatorio para containerAnimation
@@ -1792,6 +2301,12 @@ const products = [
                         },
                     });
 
+                    /*
+                     * containerAnimation: como los paneles se mueven en horizontal dentro de un pin, el scroll
+                     * vertical no sirve para saber cuándo un panel "entra". Al pasar scrollTween como
+                     * containerAnimation, start/end se miden sobre el movimiento horizontal del track
+                     * ("left left" = el borde izquierdo del panel llega al borde izquierdo de la pantalla).
+                     */
                     // Intro: el título se desplaza más lento que el track (parallax).
                     gsap.to(".intro-inner", {
                         xPercent: 40,
@@ -1852,7 +2367,8 @@ const products = [
                     });
 
                     services.forEach((service) => {
-                        // Entrada al llegar el panel
+                        // Entrada al llegar el panel. toggleActions = qué hacer al entrar / salir / volver a entrar / volver atrás:
+                        // se reproduce al llegar y se rebobina si el usuario vuelve hacia atrás, así se repite.
                         const tl = buildServiceTimeline(service);
                         ScrollTrigger.create({
                             animation: tl,

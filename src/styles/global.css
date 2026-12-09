@@ -2,21 +2,85 @@
 @import "@fontsource-variable/onest";
 @import "@fontsource-variable/jetbrains-mono";
 
-:root {
+/*
+ * ---------- Temas ----------
+ * El tema se elige con data-theme="light" | "dark" en <html> (lo pone un script en BaseLayout).
+ * Colores "por canal" (--fg-rgb, --glass-rgb) para poder usarlos con cualquier transparencia:
+ *   rgb(var(--fg-rgb) / 0.08)    → relleno/borde sutil (blanco en oscuro, casi negro en claro)
+ *   rgb(var(--glass-rgb) / 0.6)  → panel translúcido (grafito en oscuro, blanco en claro)
+ *   rgb(0 0 0 / calc(0.8 * var(--shadow-k))) → sombras más suaves en claro
+ * .force-dark vuelve a los valores oscuros dentro de un elemento: lo usan los mockups de
+ * dispositivos y ventanas, que se ven como "pantallas" oscuras en los dos temas.
+ */
+:root,
+.force-dark {
     /* Paleta oscura tecnológica: grafito + rojo + blanco */
     --bg-color: #0b0c0f;
     --surface-color: #14161b;
     --line-color: rgb(255 255 255 / 0.09);
 
+    --fg-rgb: 255 255 255;
+    --glass-rgb: 16 18 23;
+
     --primary-color: #e5383b;
     --primary-deep: #a81e1e;
 
+    --font-color: #f3f3f1;
+    --font-muted-color: #9a9ca5;
+    /* Texto secundario más legible que el muted (descripciones largas) */
+    --font-soft-color: #c9cbd1;
+
+    --warn-color: #febc2e;
+    --error-color: #ff7a7c;
+
+    /* Alias que usan las secciones: se recalculan acá para que los mockups .force-dark
+       no hereden los valores claros ya resueltos por la sección que los contiene */
+    --ink: var(--font-color);
+    --muted: var(--font-muted-color);
+    --accent: var(--primary-color);
+
+    color-scheme: dark;
+}
+
+/* :root[...] le gana en especificidad a los bloques :root de abajo */
+:root[data-theme="light"] {
+    /* Paleta clara: papel cálido + tinta grafito + el mismo rojo, un poco más profundo para el contraste */
+    --bg-color: #f5f4f0;
+    --surface-color: #ffffff;
+    --line-color: rgb(20 22 28 / 0.1);
+
+    --fg-rgb: 20 22 28;
+    --glass-rgb: 255 255 255;
+    --shadow-k: 0.22;
+
+    --primary-color: #c92a2d;
+    --primary-deep: #a81e1e;
+
+    --font-color: #15161a;
+    --font-muted-color: #555864;
+    --font-soft-color: #3a3c44;
+
+    --warn-color: #9a6100;
+    --error-color: #c0262a;
+
+    --ink: var(--font-color);
+    --muted: var(--font-muted-color);
+    --accent: var(--primary-color);
+
+    color-scheme: light;
+}
+
+/* Intensidad de sombras: fuera del bloque de arriba para que .force-dark no la reinicie
+   (los mockups oscuros también proyectan sombras más suaves sobre el fondo claro) */
+:root {
+    --shadow-k: 1;
+}
+
+:root {
     --font-family-sans: "Inter", sans-serif;
     --font-family-serif: "Merriweather", serif;
     --font-family-heading: "Onest Variable", system-ui, sans-serif;
     --font-family-mono: "JetBrains Mono Variable", Consolas, ui-monospace, monospace;
-    --font-color: #f3f3f1;
-    --font-muted-color: #9a9ca5;
 
     --header-font-color: #fff;
     --header-font-muted-color: #ccc;
@@ -24,10 +88,24 @@
     --font-size-base: 16px;
     --font-size-lg: 18px;
 
+    /* Ancho máximo del contenido: lo comparten el navbar, el hero y las secciones */
+    --content-max: 90rem;
+
     /* Espacio que ocupa el navbar flotante */
     --nav-offset: 5.5rem;
+}
 
-    color-scheme: dark;
+/* Al cambiar de tema, los colores se funden en vez de saltar (la clase la pone el botón un instante) */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        color 0.35s ease,
+        fill 0.35s ease,
+        box-shadow 0.35s ease !important;
 }
 
 .bg-background {

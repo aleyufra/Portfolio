@@ -1,0 +1,337 @@
+---
+import { whatsappHref } from "@/data/contact";
+import { socials } from "@/data/site";
+import WhatsAppCta from "./WhatsAppCta.astro";
+
+// TODO: cuando tengas la foto, guardala en src/assets/ (ej. src/assets/about/ale.jpg),
+// importala acá y reemplazá el bloque .about-placeholder por:
+//   import { Image } from "astro:assets";
+//   import photo from "@/assets/about/ale.jpg";
+//   <Image src={photo} alt="Ale, desarrollador web, ..." class="about-img" widths={[360, 540, 720]} sizes="(min-width: 1024px) 28rem, 90vw" />
+const name = "Ale";
+
+const waLink = whatsappHref("¡Hola Ale! Vi tu web y quiero consultarte por un proyecto.");
+const tiktok = socials.find((s) => s.id === "tiktok");
+
+const facts = [
+    {
+        label: "Cómo trabajo",
+        text: "Arranco con un análisis de tu negocio y te mantengo al tanto en cada etapa.",
+    },
+    {
+        label: "Plazos",
+        text: "Una web, de 1 a 3 semanas desde que tengo todo el material necesario de tu negocio.",
+    },
+    {
+        label: "Por WhatsApp",
+        text: "Me escribís y te respondo dentro del día. Sin intermediarios.",
+    },
+];
+---
+
+<section id="quien-soy" class="about" aria-labelledby="about-title">
+    <div class="about-inner">
+        <figure class="about-photo js-about-photo">
+            <div class="about-placeholder" role="img" aria-label="Foto de Ale (próximamente)">
+                <svg viewBox="0 0 120 140" aria-hidden="true">
+                    <circle cx="60" cy="48" r="24" />
+                    <path d="M14 140c0-30 20-50 46-50s46 20 46 50" />
+                </svg>
+                <span class="about-placeholder-tag">foto.jpg · próximamente</span>
+            </div>
+        </figure>
+
+        <div class="about-content">
+            <p class="eyebrow js-about-reveal"><span aria-hidden="true">//</span> Quién soy</p>
+
+            <h2 id="about-title" class="about-title js-about-reveal">
+                Hablás directo con quien lo <em>hace</em>.
+            </h2>
+
+            <p class="about-intro js-about-reveal">
+                Soy {name}. Diseñador y desarrollador web, freelance.
+            </p>
+
+            <p class="about-lead js-about-reveal">
+                Hago páginas web, catálogos y tiendas online, y automatizo la atención por WhatsApp para que
+                no pierdas consultas.
+            </p>
+
+            <div class="about-cta js-about-reveal">
+                <WhatsAppCta href={waLink} />
+            </div>
+
+            <dl class="about-facts">
+                {
+                    facts.map((fact) => (
+                        <div class="about-fact js-about-fact">
+                            <dt class="font-bold text-2xl">{fact.label}</dt>
+                            <dd>{fact.text}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+
+            {
+                tiktok && (
+                    <p class="about-social js-about-reveal">
+                        <span class="about-prompt" aria-hidden="true">&gt;</span> En TikTok muestro cómo construyo las
+                        webs y los sistemas, de atrás para adelante.{" "}
+                        <a href={tiktok.href} target="_blank" rel="noopener noreferrer">
+                            Seguime en TikTok<span class="sr-only"> (se abre en una pestaña nueva)</span>
+                        </a>
+                    </p>
+                )
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    .about {
+        --accent: var(--primary-color);
+        --ink: var(--font-color);
+        --muted: var(--font-muted-color);
+
+        position: relative;
+        width: 100vw;
+        margin-left: calc(50% - 50vw);
+        padding: clamp(5rem, 10vw, 9rem) 1.5rem;
+        border-top: 1px solid var(--line-color);
+    }
+
+    .about-inner {
+        max-width: var(--content-max);
+        margin: 0 auto;
+        display: grid;
+        gap: 3rem;
+    }
+
+    @media (min-width: 900px) {
+        .about-inner {
+            grid-template-columns: minmax(16rem, 0.75fr) minmax(0, 1.25fr);
+            gap: clamp(3rem, 6vw, 6rem);
+            align-items: start;
+        }
+    }
+
+    /* ---------- Foto ---------- */
+    .about-photo {
+        position: relative;
+        margin: 0;
+        width: 100%;
+        max-width: 28rem;
+        aspect-ratio: 4 / 5;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgb(var(--fg-rgb) / 0.1);
+        background: var(--surface-color);
+        box-shadow:
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.05),
+            0 30px 60px -30px rgb(0 0 0 / calc(0.9 * var(--shadow-k))),
+            0 0 0 1px rgb(229 56 59 / 0.04);
+    }
+
+    @media (min-width: 900px) {
+        .about-photo {
+            position: sticky;
+            top: calc(var(--nav-offset) + 2rem);
+        }
+    }
+
+    /* Para la foto real (ver TODO arriba) */
+    .about-photo :global(.about-img) {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .about-placeholder {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background:
+            radial-gradient(120% 80% at 30% 0%, rgb(229 56 59 / 0.16), transparent 60%),
+            repeating-linear-gradient(0deg, rgb(var(--fg-rgb) / 0.035) 0 1px, transparent 1px 28px),
+            repeating-linear-gradient(90deg, rgb(var(--fg-rgb) / 0.035) 0 1px, transparent 1px 28px);
+    }
+
+    .about-placeholder svg {
+        width: 55%;
+        align-self: end;
+        fill: rgb(var(--fg-rgb) / 0.08);
+        stroke: rgb(var(--fg-rgb) / 0.18);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+    }
+
+    .about-placeholder-tag {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        padding: 0.3rem 0.6rem;
+        border-radius: 6px;
+        font-family: var(--font-family-mono);
+        font-size: 0.7rem;
+        color: var(--muted);
+        border: 1px dashed rgb(var(--fg-rgb) / 0.2);
+        background: rgb(var(--glass-rgb) / 0.6);
+    }
+
+    /* ---------- Texto ---------- */
+    .eyebrow {
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .eyebrow span {
+        color: inherit;
+        font-family: var(--font-family-mono);
+    }
+
+    .about-title {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        max-width: 14ch;
+    }
+
+    .about-title em {
+        color: var(--accent);
+        font-style: normal;
+    }
+
+    .about-intro {
+        margin-top: 1.75rem;
+        font-family: var(--font-family-heading);
+        font-size: clamp(1.4rem, 2.4vw, 2rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        max-width: 26ch;
+    }
+
+    .about-lead {
+        margin-top: 1rem;
+        font-size: clamp(1rem, 1.4vw, 1.15rem);
+        line-height: 1.6;
+        color: var(--font-soft-color);
+        max-width: 36rem;
+    }
+
+    .about-cta {
+        margin-top: 2rem;
+    }
+
+    /* ---------- Datos ---------- */
+    .about-facts {
+        margin-top: 3.5rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--line-color);
+        display: grid;
+        gap: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+        .about-facts {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem;
+        }
+    }
+
+    .about-fact dt {
+        font-family: var(--font-family-mono);
+        font-size: 0.9rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.7rem;
+    }
+
+    .about-fact dd {
+        margin: 0;
+        font-size: clamp(1.05rem, 1.3vw, 1.15rem);
+        line-height: 1.6;
+        color: var(--font-soft-color);
+    }
+
+    .about-social {
+        margin-top: 2.5rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .about-prompt {
+        color: var(--accent);
+        font-family: var(--font-family-mono);
+    }
+
+    .about-social a {
+        color: var(--accent);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: rgb(229 56 59 / 0.4);
+    }
+
+    .about-social a:hover {
+        text-decoration-color: currentColor;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+</style>
+
+<script>
+    import { gsap } from "@/scripts/gsap";
+
+    const section = document.querySelector<HTMLElement>("#quien-soy");
+
+    if (section) {
+        const q = gsap.utils.selector(section);
+        const mm = gsap.matchMedia();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            gsap.from(q(".js-about-photo"), {
+                y: 40,
+                autoAlpha: 0,
+                scale: 0.97,
+                duration: 0.9,
+                ease: "power3.out",
+                scrollTrigger: { trigger: section, start: "top 75%" },
+            });
+
+            gsap.from(q(".js-about-reveal"), {
+                y: 30,
+                autoAlpha: 0,
+                duration: 0.7,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: { trigger: section, start: "top 75%" },
+            });
+
+            gsap.from(q(".js-about-fact"), {
+                y: 24,
+                autoAlpha: 0,
+                duration: 0.55,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: { trigger: q(".about-facts")[0], start: "top 85%" },
+            });
+        });
+    }
+</script>

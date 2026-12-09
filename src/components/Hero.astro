@@ -10,6 +10,11 @@ const phrases = [
     "Automatización de mensajes",
 ];
 
+/*
+ * Etiquetas flotantes alrededor de los dispositivos.
+ * - id: se usa para elegir el ícono y la clase de posición (.px--chip-<id>).
+ * - depth: cuánto se desplaza con el mouse (más alto = parece más cerca). Ver parallax en el script.
+ */
 const features = [
     { id: "web", label: "Llevá tu negocio a internet", depth: 36 },
     { id: "seo", label: "Optimizado para SEO", depth: 44 },
@@ -25,21 +30,31 @@ const features = [
         <div class="hero-content">
             <p class="hero-location"><span class="hero-prompt" aria-hidden="true">//</span> Jujuy, Argentina</p>
 
+            <!--
+                La marca se parte en un <span class="char"> por letra para animarlas una por una.
+                Como un lector de pantalla leería "A l m a r" letra suelta, el h1 lleva aria-label con
+                la palabra completa y los spans quedan ocultos para accesibilidad (aria-hidden).
+            -->
             <h1 id="hero-title" class="hero-title" aria-label={brand}>
                 <span class="word" aria-hidden="true">
                     {brand.split("").map((char) => <span class="char">{char}</span>)}
                 </span>
             </h1>
 
+            <!--
+                Las frases se definen en el frontmatter (servidor) y el script (navegador) las necesita.
+                Se pasan serializadas en data-phrases y el script las lee con JSON.parse(dataset.phrases).
+                Se renderiza la primera frase de entrada para que haya texto aunque JS no cargue.
+            -->
             <p class="hero-role" aria-label={phrases.join(", ")}>
                 <span class="hero-prompt hero-prompt--role" aria-hidden="true">&gt;</span><span class="hero-typed" data-phrases={JSON.stringify(phrases)}>{phrases[0]}</span><span
                     class="hero-caret"
                     aria-hidden="true"></span>
             </p>
 
-            <p class="hero-lead">Diseñamos la solución exacta que tu negocio necesita.</p>
+            <p class="hero-lead">Diseño la solución exacta que tu negocio necesita.</p>
             <p class="hero-desc">
-                Un sistema que ordene lo que hoy llevás en papel o una web que te traiga consultas. Lo pensamos para tu
+                Un sistema que ordene lo que hoy llevás en papel o una web que te traiga consultas. Lo pienso para tu
                 negocio y lo probás antes de decidir.
             </p>
 
@@ -49,11 +64,18 @@ const features = [
             </div>
         </div>
 
+        <!--
+            Cada pieza (notebook, celular, etiquetas) está envuelta en dos capas:
+            - .px    → la mueve el parallax del mouse (data-depth = intensidad).
+            - .float → la mueve la flotación continua (sube y baja).
+            Son elementos distintos porque GSAP escribe el `transform` de cada uno: si ambas animaciones
+            fueran sobre el mismo elemento, competirían por la propiedad y una pisaría a la otra.
+        -->
         <div class="hero-visual" aria-hidden="true">
             <!-- Notebook -->
             <div class="px px--laptop" data-depth="14">
                 <div class="float float--laptop">
-                    <div class="device device--laptop">
+                    <div class="device device--laptop force-dark">
                         <div class="lp-lid">
                             <span class="lp-cam"></span>
                             <div class="lp-display">
@@ -95,7 +117,7 @@ const features = [
             <!-- Celular -->
             <div class="px px--phone" data-depth="28">
                 <div class="float float--phone">
-                    <div class="device device--phone">
+                    <div class="device device--phone force-dark">
                         <span class="ph-btn ph-btn--power"></span>
                         <span class="ph-btn ph-btn--vol"></span>
                         <div class="ph-screen">
@@ -168,6 +190,11 @@ const features = [
         --line: var(--line-color);
 
         position: relative;
+        /*
+         * "Full-bleed": el <main> tiene un ancho máximo, pero el hero debe ocupar toda la pantalla.
+         * Con width: 100vw y margin-left: calc(50% - 50vw) se corre a la izquierda exactamente
+         * lo que falta para llegar al borde de la ventana, sin importar el ancho del contenedor.
+         */
         width: 100vw;
         margin-left: calc(50% - 50vw);
         /* Sube por debajo del navbar flotante y ocupa todo el viewport */
@@ -182,7 +209,8 @@ const features = [
     /* ---------- Layout ---------- */
     .hero-inner {
         width: 100%;
-        max-width: 1400px;
+        /* El contenido (sin el padding lateral) mide --content-max, igual que el navbar */
+        max-width: calc(var(--content-max) + 2 * 3rem);
         margin-inline: auto;
         padding: calc(var(--nav-offset) + 2.5rem) clamp(1.25rem, 4vw, 3rem) 5rem;
         display: grid;
@@ -235,6 +263,11 @@ const features = [
         color: inherit;
     }
 
+    /*
+     * Efecto de "aparecer desde abajo": la animación de entrada arranca cada .char desplazada
+     * hacia abajo (yPercent: 115). Como .word tiene overflow: hidden, las letras quedan ocultas
+     * debajo del borde y se ven "subir" a su lugar.
+     */
     .word {
         display: block;
         overflow: hidden;
@@ -344,13 +377,13 @@ const features = [
 
     .btn--ghost {
         color: var(--ink);
-        border: 1px solid rgb(255 255 255 / 0.14);
-        background: rgb(255 255 255 / 0.03);
+        border: 1px solid rgb(var(--fg-rgb) / 0.14);
+        background: rgb(var(--fg-rgb) / 0.03);
         backdrop-filter: blur(6px);
     }
 
     .btn--ghost:hover {
-        background: rgb(255 255 255 / 0.08);
+        background: rgb(var(--fg-rgb) / 0.08);
     }
 
     /* ---------- Visual: dispositivos ---------- */
@@ -360,6 +393,13 @@ const features = [
         max-width: 640px;
         margin-inline: auto;
         aspect-ratio: 1.12;
+    }
+
+    /* Desktop: pegado al borde derecho, alineado con el final del navbar */
+    @media (min-width: 1024px) {
+        .hero-visual {
+            margin-right: 0;
+        }
     }
 
     .px {
@@ -394,7 +434,7 @@ const features = [
         border-radius: 1.4em 1.4em 0.5em 0.5em;
         background: linear-gradient(180deg, #2c2c31, #17171b);
         box-shadow:
-            inset 0 0 0 1px rgb(255 255 255 / 0.14),
+            inset 0 0 0 1px rgb(var(--fg-rgb) / 0.14),
             0 0 60px -10px rgb(229 56 59 / 0.25);
     }
 
@@ -421,8 +461,8 @@ const features = [
         border-radius: 0.2em 0.2em 1.6em 1.6em / 0.2em 0.2em 1.1em 1.1em;
         background: linear-gradient(180deg, #ece9e2 0%, #d6d1c7 55%, #b9b3a8 100%);
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.8),
-            0 40px 70px -28px rgb(0 0 0 / 0.9);
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.8),
+            0 40px 70px -28px rgb(0 0 0 / calc(0.9 * var(--shadow-k)));
     }
 
     .lp-notch {
@@ -563,7 +603,7 @@ const features = [
     .dk-card {
         position: absolute;
         border-radius: 8px;
-        background: rgb(255 255 255 / 0.85);
+        background: rgb(var(--fg-rgb) / 0.85);
         box-shadow: 0 8px 18px -10px rgb(120 30 30 / 0.4);
     }
 
@@ -602,8 +642,8 @@ const features = [
         border-radius: 2.6em;
         background: linear-gradient(145deg, #34343a, #18181c);
         box-shadow:
-            inset 0 0 0 1px rgb(255 255 255 / 0.18),
-            0 40px 70px -25px rgb(0 0 0 / 0.9),
+            inset 0 0 0 1px rgb(var(--fg-rgb) / 0.18),
+            0 40px 70px -25px rgb(0 0 0 / calc(0.9 * var(--shadow-k))),
             0 0 50px -12px rgb(229 56 59 / 0.3);
     }
 
@@ -736,12 +776,12 @@ const features = [
         gap: 0.55rem;
         padding: 0.4rem 0.85rem 0.4rem 0.4rem;
         border-radius: 99px;
-        background: rgb(20 22 27 / 0.72);
+        background: rgb(var(--glass-rgb) / 0.72);
         backdrop-filter: blur(10px);
-        border: 1px solid rgb(255 255 255 / 0.1);
+        border: 1px solid rgb(var(--fg-rgb) / 0.1);
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.05),
-            0 16px 32px -18px rgb(0 0 0 / 0.9);
+            inset 0 1px 0 rgb(var(--fg-rgb) / 0.05),
+            0 16px 32px -18px rgb(0 0 0 / calc(0.9 * var(--shadow-k)));
         white-space: nowrap;
     }
 
@@ -845,6 +885,7 @@ const features = [
     const hero = document.querySelector<HTMLElement>("#hero-section");
 
     if (hero) {
+        // q(".clase") busca solo dentro del hero (evita animar por error elementos con la misma clase en otra sección)
         const q = gsap.utils.selector(hero);
         const typed = hero.querySelector<HTMLElement>(".hero-typed")!;
         const caret = hero.querySelector<HTMLElement>(".hero-caret")!;
@@ -853,6 +894,12 @@ const features = [
         /**
          * Máquina de escribir: tipeo letra a letra, pausa de lectura, borrado más rápido
          * y cursor que deja de titilar mientras escribe.
+         *
+         * Cómo se hace: se anima un número (`state.n` = letras visibles) y en cada frame se
+         * muestra `frase.slice(0, n)`. `ease: steps(largo)` hace que el número avance a saltos
+         * enteros, así aparece una letra por vez en lugar de un desplazamiento suave.
+         * Se arma un único timeline con todas las frases en cadena y `repeat: -1` lo repite para siempre.
+         * Se crea pausado: lo arranca la animación de entrada en el momento justo.
          */
         function buildTypewriter() {
             const tl = gsap.timeline({ repeat: -1, paused: true });
@@ -891,6 +938,14 @@ const features = [
             return tl;
         }
 
+        /*
+         * gsap.matchMedia() ejecuta la función cuando cambian las media queries y, al dejar de
+         * cumplirse, revierte automáticamente todo lo que se animó adentro (y ejecuta la función
+         * que se devuelva como limpieza). Así, al redimensionar la ventana o cambiar la preferencia
+         * de movimiento reducido, las animaciones se rearman con la configuración correcta.
+         * - motion:  el usuario NO pidió reducir animaciones.
+         * - desktop: pantalla ancha con mouse (pointer: fine), para el parallax con el cursor.
+         */
         const mm = gsap.matchMedia();
 
         mm.add(
@@ -901,6 +956,7 @@ const features = [
             (context) => {
                 const { motion, desktop } = context.conditions as Record<string, boolean>;
 
+                // Movimiento reducido: sin tipeo, las frases se reemplazan de golpe cada 3 segundos
                 if (!motion) {
                     let i = 0;
                     typed.textContent = phrases[0];
@@ -914,6 +970,9 @@ const features = [
                 const typer = buildTypewriter();
 
                 // ---- Entrada orquestada ----
+                // El número al final de cada .from() es el segundo del timeline en que empieza
+                // (posición absoluta). Así varias piezas se superponen en vez de esperar una a la otra.
+                // .from() anima DESDE los valores indicados HASTA el estado que define el CSS.
                 gsap.timeline({ defaults: { ease: "power4.out" } })
                     .from(q(".hero-location"), { y: 10, autoAlpha: 0, duration: 0.6 })
                     .from(q(".char"), { yPercent: 115, duration: 1.1, stagger: 0.06 }, 0.1)
@@ -942,6 +1001,8 @@ const features = [
                     .add(() => typer.play(), 0.8);
 
                 // ---- Flotación continua, desfasada entre piezas ----
+                // yoyo + repeat: -1 = va y vuelve para siempre. En las etiquetas, duration y delay son
+                // funciones del índice (i), así cada una flota a un ritmo distinto y no se mueven sincronizadas.
                 gsap.to(q(".float--laptop"), { y: -12, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
                 gsap.fromTo(
                     q(".float--phone"),
@@ -958,6 +1019,9 @@ const features = [
                 });
 
                 // ---- Parallax al hacer scroll ----
+                // scrub: true ata el progreso de la animación a la posición del scroll (desde que el hero
+                // toca el tope de la pantalla hasta que sale por arriba). Visual y texto se mueven a
+                // distinta velocidad, lo que da sensación de profundidad.
                 gsap.to(q(".hero-visual"), {
                     yPercent: -10,
                     ease: "none",
@@ -971,6 +1035,15 @@ const features = [
                 });
 
                 // ---- Parallax con el mouse (solo desktop con mouse) ----
+                /*
+                 * Por cada capa .px se crean dos funciones con gsap.quickTo (una para x, otra para y).
+                 * quickTo reutiliza la misma animación y solo le cambia el destino: es mucho más
+                 * eficiente que crear un tween nuevo en cada movimiento del mouse.
+                 *
+                 * nx / ny = posición del mouse normalizada entre -0.5 y 0.5 (0 = centro de la pantalla).
+                 * Cada capa se mueve en sentido contrario al mouse, multiplicado por su data-depth:
+                 * las capas con más profundidad se mueven más y parecen estar más cerca.
+                 */
                 if (desktop) {
                     const layers = q(".px").map((el: Element) => ({
                         depth: Number((el as HTMLElement).dataset.depth ?? 10),
@@ -988,6 +1061,7 @@ const features = [
                     };
 
                     hero.addEventListener("pointermove", onMove);
+                    // Limpieza: matchMedia la ejecuta cuando deja de ser desktop, para no dejar el listener colgado
                     return () => hero.removeEventListener("pointermove", onMove);
                 }
             },

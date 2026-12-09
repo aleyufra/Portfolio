@@ -21,6 +21,12 @@ const { variant = "hero" } = Astro.props;
 
 <style>
     .ambient {
+        /*
+         * --cell: tamaño de cada cuadro de la grilla (las líneas y los nodos usan el mismo valor para coincidir).
+         * --grid-mask: degradado radial usado como máscara: donde es negro la grilla se ve, donde es
+         * transparente desaparece. Así la grilla se desvanece hacia los bordes en vez de cortarse.
+         * --mask-x / --mask-y: centro de esa zona visible; cada variante (hero/services) lo mueve.
+         */
         --cell: 56px;
         --mask-x: 70%;
         --mask-y: 45%;
@@ -33,12 +39,13 @@ const { variant = "hero" } = Astro.props;
         overflow: hidden;
     }
 
+    /* Grilla: dos degradados de 1px (uno horizontal y otro vertical) repetidos cada --cell */
     .ambient-grid {
         position: absolute;
         inset: 0;
         background-image:
-            linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+            linear-gradient(rgb(var(--fg-rgb) / 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--fg-rgb) / 0.05) 1px, transparent 1px);
         background-size: var(--cell) var(--cell);
         mask-image: var(--grid-mask);
     }
@@ -47,7 +54,7 @@ const { variant = "hero" } = Astro.props;
     .ambient-nodes {
         position: absolute;
         inset: 0;
-        background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1.4px);
+        background-image: radial-gradient(rgb(var(--fg-rgb) / 0.22) 1px, transparent 1.4px);
         background-size: var(--cell) var(--cell);
         background-position: -0.5px -0.5px;
         mask-image: var(--grid-mask);
@@ -57,6 +64,11 @@ const { variant = "hero" } = Astro.props;
         position: absolute;
         border-radius: 50%;
         filter: blur(90px);
+    }
+
+    /* Sobre el fondo claro el rojo difuso se ve como una mancha rosada: se atenúa */
+    :global([data-theme="light"]) .ambient-glow {
+        opacity: 0.45;
     }
 
     /* La deriva usa `translate` (propiedad individual) para no pisar los transforms que aplique GSAP */
