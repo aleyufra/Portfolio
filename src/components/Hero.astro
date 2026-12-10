@@ -13,13 +13,12 @@ const phrases = [
 /*
  * Etiquetas flotantes alrededor de los dispositivos.
  * - id: se usa para elegir el ícono y la clase de posición (.px--chip-<id>).
- * - depth: cuánto se desplaza con el mouse (más alto = parece más cerca). Ver parallax en el script.
  */
 const features = [
-    { id: "web", label: "Llevá tu negocio a internet", depth: 36 },
-    { id: "seo", label: "Optimizado para SEO", depth: 44 },
-    { id: "products", label: "Gestioná tus productos", depth: 32 },
-    { id: "whatsapp", label: "Respuestas automáticas por WhatsApp", depth: 40 },
+    { id: "web", label: "Llevá tu negocio a internet" },
+    { id: "seo", label: "Optimizado para SEO" },
+    { id: "products", label: "Gestioná tus productos" },
+    { id: "whatsapp", label: "Respuestas automáticas por WhatsApp" },
 ];
 ---
 
@@ -65,15 +64,12 @@ const features = [
         </div>
 
         <!--
-            Cada pieza (notebook, celular, etiquetas) está envuelta en dos capas:
-            - .px    → la mueve el parallax del mouse (data-depth = intensidad).
-            - .float → la mueve la flotación continua (sube y baja).
-            Son elementos distintos porque GSAP escribe el `transform` de cada uno: si ambas animaciones
-            fueran sobre el mismo elemento, competirían por la propiedad y una pisaría a la otra.
+            Cada pieza (notebook, celular, etiquetas) está envuelta en .px (posición en el visual) y .float.
+            Antes movían el parallax del mouse y la flotación continua; hoy las piezas quedan quietas.
         -->
         <div class="hero-visual" aria-hidden="true">
             <!-- Notebook -->
-            <div class="px px--laptop" data-depth="14">
+            <div class="px px--laptop">
                 <div class="float float--laptop">
                     <div class="device device--laptop force-dark">
                         <div class="lp-lid">
@@ -115,7 +111,7 @@ const features = [
             </div>
 
             <!-- Celular -->
-            <div class="px px--phone" data-depth="28">
+            <div class="px px--phone">
                 <div class="float float--phone">
                     <div class="device device--phone force-dark">
                         <span class="ph-btn ph-btn--power"></span>
@@ -139,7 +135,7 @@ const features = [
             <!-- Etiquetas de beneficios -->
             {
                 features.map((feature) => (
-                    <div class={`px px--chip px--chip-${feature.id}`} data-depth={feature.depth}>
+                    <div class={`px px--chip px--chip-${feature.id}`}>
                         <div class="float float--chip">
                             <div class="chip">
                                 <span class="chip-icon">
@@ -944,17 +940,15 @@ const features = [
          * que se devuelva como limpieza). Así, al redimensionar la ventana o cambiar la preferencia
          * de movimiento reducido, las animaciones se rearman con la configuración correcta.
          * - motion:  el usuario NO pidió reducir animaciones.
-         * - desktop: pantalla ancha con mouse (pointer: fine), para el parallax con el cursor.
          */
         const mm = gsap.matchMedia();
 
         mm.add(
             {
                 motion: "(prefers-reduced-motion: no-preference)",
-                desktop: "(min-width: 1024px) and (pointer: fine)",
             },
             (context) => {
-                const { motion, desktop } = context.conditions as Record<string, boolean>;
+                const { motion } = context.conditions as Record<string, boolean>;
 
                 // Movimiento reducido: sin tipeo, las frases se reemplazan de golpe cada 3 segundos
                 if (!motion) {
@@ -1000,24 +994,6 @@ const features = [
                     .from(q(".ambient-glow"), { autoAlpha: 0, scale: 0.6, duration: 2, ease: "power2.out" }, 0)
                     .add(() => typer.play(), 0.8);
 
-                // ---- Flotación continua, desfasada entre piezas ----
-                // yoyo + repeat: -1 = va y vuelve para siempre. En las etiquetas, duration y delay son
-                // funciones del índice (i), así cada una flota a un ritmo distinto y no se mueven sincronizadas.
-                gsap.to(q(".float--laptop"), { y: -12, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
-                gsap.fromTo(
-                    q(".float--phone"),
-                    { y: 6, rotation: -1.5 },
-                    { y: -16, rotation: 1, duration: 2.9, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 0.4 },
-                );
-                gsap.to(q(".float--chip"), {
-                    y: -9,
-                    duration: (i: number) => 2.3 + i * 0.45,
-                    delay: (i: number) => 1.2 + i * 0.3,
-                    ease: "sine.inOut",
-                    yoyo: true,
-                    repeat: -1,
-                });
-
                 // ---- Parallax al hacer scroll ----
                 // scrub: true ata el progreso de la animación a la posición del scroll (desde que el hero
                 // toca el tope de la pantalla hasta que sale por arriba). Visual y texto se mueven a
@@ -1034,36 +1010,6 @@ const features = [
                     scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true },
                 });
 
-                // ---- Parallax con el mouse (solo desktop con mouse) ----
-                /*
-                 * Por cada capa .px se crean dos funciones con gsap.quickTo (una para x, otra para y).
-                 * quickTo reutiliza la misma animación y solo le cambia el destino: es mucho más
-                 * eficiente que crear un tween nuevo en cada movimiento del mouse.
-                 *
-                 * nx / ny = posición del mouse normalizada entre -0.5 y 0.5 (0 = centro de la pantalla).
-                 * Cada capa se mueve en sentido contrario al mouse, multiplicado por su data-depth:
-                 * las capas con más profundidad se mueven más y parecen estar más cerca.
-                 */
-                if (desktop) {
-                    const layers = q(".px").map((el: Element) => ({
-                        depth: Number((el as HTMLElement).dataset.depth ?? 10),
-                        x: gsap.quickTo(el, "x", { duration: 0.9, ease: "power3.out" }),
-                        y: gsap.quickTo(el, "y", { duration: 0.9, ease: "power3.out" }),
-                    }));
-
-                    const onMove = (e: PointerEvent) => {
-                        const nx = e.clientX / window.innerWidth - 0.5;
-                        const ny = e.clientY / window.innerHeight - 0.5;
-                        layers.forEach((l) => {
-                            l.x(-nx * l.depth);
-                            l.y(-ny * l.depth);
-                        });
-                    };
-
-                    hero.addEventListener("pointermove", onMove);
-                    // Limpieza: matchMedia la ejecuta cuando deja de ser desktop, para no dejar el listener colgado
-                    return () => hero.removeEventListener("pointermove", onMove);
-                }
             },
         );
     }

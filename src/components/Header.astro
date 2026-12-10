@@ -392,10 +392,14 @@ const current = Astro.url.pathname;
     }
 
     @media (max-width: 640px) {
+        /* En mobile el navbar es sólido (sin vidrio): grafito en oscuro, blanco en claro */
         .nav {
             grid-template-columns: 1fr auto auto;
             gap: 0.45rem;
             padding: 0.55rem 0.55rem 0.55rem 0.95rem;
+            background: var(--surface-color);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
         }
 
         /* Botón de tema a la izquierda de la hamburguesa */
@@ -449,7 +453,7 @@ const current = Astro.url.pathname;
             outline-offset: 3px;
         }
 
-        /* Los links pasan a un panel desplegable de vidrio debajo del navbar */
+        /* Los links pasan a un panel desplegable sólido debajo del navbar */
         .nav-links {
             position: absolute;
             top: calc(100% + 8px);
@@ -461,10 +465,8 @@ const current = Astro.url.pathname;
             gap: 0.15rem;
             padding: 0.5rem;
             border-radius: 14px;
-            background: rgb(var(--glass-rgb) / 0.92);
+            background: var(--surface-color);
             border: 1px solid rgb(var(--fg-rgb) / 0.09);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
             box-shadow: 0 24px 50px -20px rgb(0 0 0 / calc(0.9 * var(--shadow-k)));
             opacity: 0;
             visibility: hidden;

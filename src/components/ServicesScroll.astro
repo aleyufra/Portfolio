@@ -2105,6 +2105,119 @@ const products = [
             animation: none;
         }
     }
+
+    /*
+     * ---------- Mockups en mobile ----------
+     * En escritorio la ventana tiene proporción fija (16:11) y los paneles flotantes van encima del contenido.
+     * En un celular eso deja una ventana de ~200px de alto donde nada entra, así que acá:
+     * - la ventana toma el alto de su contenido (sin aspect-ratio) y la letra crece un poco,
+     * - los paneles flotantes (editar producto, resumen de compra) pasan debajo del contenido,
+     * - se ocultan piezas de relleno que en pantalla chica solo suman ruido.
+     */
+    @media (max-width: 767px) {
+        .window {
+            aspect-ratio: auto;
+        }
+
+        .window-url {
+            font-size: 0.68rem;
+        }
+
+        .window-body {
+            font-size: 0.72rem;
+        }
+
+        .vsl,
+        .mk-inst,
+        .mk-cat,
+        .mk-store,
+        .mk-wa {
+            height: auto;
+        }
+
+        /* Etiquetas de beneficios: en 3 columnas angostas el texto puede bajar de línea */
+        .mk-benefits {
+            gap: 0.45em;
+        }
+
+        .mk-benefit {
+            white-space: normal;
+            text-align: center;
+            line-height: 1.2;
+            padding: 0.6em 0.35em;
+            font-size: 0.8em;
+        }
+
+        /* Landing */
+        .vsl {
+            padding: 1em 1em 1.1em;
+        }
+
+        .vsl-video {
+            width: 100%;
+        }
+
+        /* Institucional */
+        .mk-inst {
+            padding: 1em 1em 1.1em;
+        }
+
+        .mk-inst-links span:nth-child(n + 3),
+        .mk-inst-logos,
+        .mk-inst-footer {
+            display: none;
+        }
+
+        /* Catálogo: 3 productos y el panel admin debajo */
+        .mk-cat,
+        .mk-store {
+            padding: 1em;
+        }
+
+        .mk-cat-grid {
+            padding-right: 0;
+        }
+
+        .mk-cat-grid .mk-product:nth-child(n + 4) {
+            display: none;
+        }
+
+        .mk-admin,
+        .mk-checkout {
+            position: static;
+            width: auto;
+        }
+
+        /* Tienda: producto a lo ancho y el resumen de compra debajo */
+        .mk-store-links,
+        .mk-store-related {
+            display: none;
+        }
+
+        .mk-store-nav {
+            justify-content: space-between;
+        }
+
+        .mk-store-product {
+            padding-right: 0;
+            gap: 0.9em;
+        }
+
+        /* El aviso de pago va arriba, para no tapar el botón "Pagar" del resumen */
+        .mk-toast {
+            top: 3.4em;
+            bottom: auto;
+        }
+
+        /* WhatsApp */
+        .mk-wa-chat {
+            padding: 1em;
+        }
+
+        .bubble {
+            max-width: 82%;
+        }
+    }
 </style>
 
 <script>
@@ -2326,9 +2439,10 @@ const products = [
 
                     // Flotación suave y desfasada
                     gsap.to(iv(".iv-glyph"), { y: -16, duration: 4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+                    // Flotación muy lenta: la terminal casi no se nota que se mueve (más liviano a la vista)
                     gsap.to(iv(".iv-terminal"), {
-                        y: -10,
-                        duration: 3.2,
+                        y: -8,
+                        duration: 9,
                         ease: "sine.inOut",
                         yoyo: true,
                         repeat: -1,
